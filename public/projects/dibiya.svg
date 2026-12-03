@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497.72 156.63">
+  <defs>
+    <style>
+      .cls-1 {
+        font-size: 31.49px;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        fill: #1d1d1b;
+      }
+
+      .cls-1, .cls-2, .cls-4 {
+        font-family: FoglihtenNo07calt, FoglihtenNo07calt;
+      }
+
+      .cls-2 {
+        font-size: 16.78px;
+      }
+
+      .cls-4 {
+        font-size: 54.2px;
+      }
+
+      .cls-5 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-6 {
+        letter-spacing: 0em;
+      }
+
+      .cls-7 {
+        letter-spacing: 0em;
+      }
+
+      .cls-8 {
+        letter-spacing: 0em;
+      }
+
+      .cls-9 {
+        letter-spacing: 0em;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="cls-3" d="M78.15,133.41c-20.33,0-36.87-16.54-36.87-36.87v-59.47h73.74v59.47c0,20.33-16.54,36.87-36.87,36.87ZM44.09,39.89v56.66c0,18.78,15.28,34.06,34.06,34.06h0c18.78,0,34.06-15.28,34.06-34.06v-56.66H44.09Z"/>
+    <g>
+      <rect class="cls-3" x="77.55" y="83.57" width="1.26" height="37.09" rx=".63" ry=".63"/>
+      <rect class="cls-3" x="77.55" y="47.37" width="1.26" height="11.91" rx=".63" ry=".63"/>
+      <rect class="cls-3" x="70.84" y="48.66" width="1.26" height="11.91" rx=".63" ry=".63" transform="translate(-14.37 27.74) rotate(-20)"/>
+      <rect class="cls-3" x="64.97" y="52.17" width="1.26" height="11.91" rx=".63" ry=".63" transform="translate(-22.01 55.76) rotate(-40)"/>
+      <rect class="cls-3" x="60.65" y="57.47" width="1.26" height="11.91" rx=".63" ry=".63" transform="translate(-24.28 84.78) rotate(-60)"/>
+      <rect class="cls-3" x="58.41" y="63.93" width="1.26" height="11.91" rx=".63" ry=".63" transform="translate(-20.03 115.89) rotate(-80)"/>
+      <rect class="cls-3" x="53.19" y="76.09" width="11.91" height="1.26" rx=".63" ry=".63" transform="translate(-12.42 11.44) rotate(-10)"/>
+      <rect class="cls-3" x="97.29" y="70.18" width="1.26" height="11.91" rx=".63" ry=".63" transform="translate(5.93 159.34) rotate(-80)"/>
+      <rect class="cls-3" x="91.86" y="68.68" width="11.91" height="1.26" rx=".63" ry=".63" transform="translate(-10.55 18.04) rotate(-10)"/>
+      <rect class="cls-3" x="89.42" y="62.29" width="11.91" height="1.26" rx=".63" ry=".63" transform="translate(-18.68 56.12) rotate(-30)"/>
+      <rect class="cls-3" x="84.95" y="57.12" width="11.91" height="1.26" rx=".63" ry=".63" transform="translate(-11.76 90.26) rotate(-50)"/>
+      <rect class="cls-3" x="78.98" y="53.79" width="11.91" height="1.26" rx=".63" ry=".63" transform="translate(4.75 115.61) rotate(-70)"/>
+      <path class="cls-3" d="M72.11,106.75l-16.94-6.26c-.36-.13-.49-.58-.26-.88l8.34-11.08c.26-.34.78-.29.97.09l8.6,17.33c.23.46-.23.97-.71.79ZM57.18,99.9l12.4,4.58c.49.18.94-.33.71-.79l-6.29-12.68c-.19-.38-.71-.43-.97-.09l-6.1,8.11c-.23.31-.1.75.26.88Z"/>
+      <path class="cls-3" d="M98.52,107.38h-17.04c-.44,0-.61-.57-.24-.81l17.72-11.49c.3-.2.7.03.68.39l-.68,11.49c-.01.23-.21.41-.44.41ZM85.72,106.13h11.62c.23,0,.43-.18.44-.41l.46-7.84c.02-.36-.38-.59-.68-.39l-12.08,7.84c-.37.24-.2.81.24.81Z"/>
+      <path class="cls-3" d="M78.18,82.53c-3.9,0-7.07-3.86-7.07-8.61s2.97-11.45,7.07-11.45,7.07,6.84,7.07,11.45-3.17,8.61-7.07,8.61ZM78.18,63.72c-2.94,0-5.81,5.84-5.81,10.19,0,4.06,2.61,7.36,5.81,7.36s5.81-3.3,5.81-7.36c0-4.36-2.87-10.19-5.81-10.19Z"/>
+    </g>
+  </g>
+  <text class="cls-1" transform="translate(136.09 54.58)"><tspan x="0" y="0">gene</tspan><tspan class="cls-6" x="66.64" y="0">r</tspan><tspan class="cls-8" x="76.78" y="0">a</tspan><tspan x="91.83" y="0">tion </tspan><tspan class="cls-5" x="151.07" y="0">f</tspan><tspan x="159.85" y="0">ocused lig</tspan><tspan class="cls-7" x="293.69" y="0">h</tspan><tspan x="311.04" y="0">t</tspan></text>
+  <g>
+    <text class="cls-4" transform="translate(204.35 110.79)"><tspan x="0" y="0">Dibi</tspan><tspan class="cls-9" x="92.3" y="0">y</tspan><tspan x="117.61" y="0">a</tspan></text>
+    <text class="cls-2" transform="translate(135.45 99.89)"><tspan x="0" y="0">est</tspan></text>
+    <rect class="cls-3" x="171.77" y="93.44" width="28.78" height=".86"/>
+    <rect class="cls-3" x="390.31" y="93.44" width="28.78" height=".86"/>
+    <text class="cls-2" transform="translate(427.95 99.89)"><tspan x="0" y="0">2024</tspan></text>
+  </g>
+</svg>

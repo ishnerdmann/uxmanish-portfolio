@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220" role="img" aria-labelledby="t d">
+<title id="t">Asset 38 — Sound Toggle &amp; Feedback Icons</title><desc id="d">Sound Toggle &amp; Feedback Icons visual component preview.</desc>
+<rect width="300" height="220" rx="16" fill="#F7F8FB"/>
+<g fill="#D8DAE3"><circle cx="15" cy="15" r="1"/><circle cx="285" cy="15" r="1"/><circle cx="15" cy="205" r="1"/><circle cx="285" cy="205" r="1"/></g>
+<circle cx="101" cy="110" r="43" fill="#EEEAFE"/><path d="M80 100h13l17-14v48l-17-14H80Z" fill="#6558E8"/><path d="M120 98q15 12 0 24m8-32q25 20 0 40" fill="none" stroke="#6558E8" stroke-width="4" stroke-linecap="round"/><rect x="163" y="70" width="74" height="30" rx="15" fill="#2F8B70"/><circle cx="221" cy="85" r="11" fill="#fff"/><text x="200" y="122" font-size="10" text-anchor="middle" fill="#777B87">SOUND ON</text>
+<text x="150" y="207" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#777B87">38 / 38 · SOUND TOGGLE &amp; FEEDBACK ICONS</text></svg>

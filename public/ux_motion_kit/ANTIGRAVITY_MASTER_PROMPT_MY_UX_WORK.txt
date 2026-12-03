@@ -1,0 +1,76 @@
+ANTIGRAVITY MASTER PROMPT — MAKE A MOTION FILM ABOUT MY OWN UX/UI DESIGN WORK
+
+I uploaded a reference video about Figma/design systems. I do NOT want an exact copy of that video. I want the same kind of polished motion-design language — clean black background, floating UI boards, typography and color specimens, component states, close-up details, smooth camera moves — but the content must be about MY work as a UX/UI and product designer.
+
+MY WORK CONTEXT
+I am Manish Joshi, a UX/UI and product designer, design educator, and founder of a small creative studio. My work includes UX research, user journeys, wireframes, interface design, design systems, prototypes, usability and accessibility reviews, brand/web design, and portfolio case studies. If the project contains actual case studies or screenshots, use those. Do not invent achievements, metrics, clients, research findings, or outcomes.
+
+FIRST — INSPECT MY ASSETS
+Inspect the folder `manish_ux_process_motion_kit`. Reuse the included SVG assets as editable layers. Do not regenerate the pack, do not replace it with generic stock assets, and do not display everything at once. Choose assets that make sense for one coherent film. If my real project screenshots are present, use them in place of placeholder UI wherever possible.
+
+THE REFERENCE STYLE
+The uploaded reference has a precise design-system promo feel: dark negative space, isolated UI panels, components and states, clean typography, color tokens, small code/design-system details, and purposeful movement. Use that visual language as inspiration, not a frame-by-frame remake.
+
+VISUAL DIRECTION
+- Near-black or charcoal background with generous negative space.
+- Floating, carefully composed UI sheets and component boards.
+- Clean type scale, restrained color palette, component states, wireframes, research maps, prototype flow and final screens.
+- Soft, believable shadows and crisp vector edges.
+- Premium editorial typography and precise spacing.
+- Keep text limited to short labels such as Research, Wireframes, Design System, Prototype, Final UI.
+- No AI icons, emojis, generic stock icon packs, fake logos, random floating symbols, unnecessary particles, excessive glow, fake holograms or overdone gradients.
+- No generic AI dashboard or video-player frame.
+- No chapter navigation, Next/Previous buttons, timeline, progress bar, scene counter or technical labels.
+- Do not make up project results or present sample placeholder text as real research.
+
+STORY — ONE CONTINUOUS FILM
+Create a 25–35 second continuous motion sequence about the UX/UI design process:
+1. Begin with a quiet black frame. One project sheet or interface panel enters with a confident, controlled move.
+2. Reveal the research board and user journey as a small group of panels, with a slow push-in.
+3. Drift into rough wireframes; reveal two or three possible directions, then visually focus on one.
+4. Move into the high-fidelity UI and design-system board: typography, colors, buttons, cards, inputs and component states.
+5. Dolly closer to one meaningful interface detail or interaction state. Let the viewer read it.
+6. Transition to the prototype flow or a genuine before/after. Use only real project evidence when making claims.
+7. Pull back to reveal a composed overview of research, design system and final UI.
+8. End with the strongest final screen or portfolio case-study composition. Hold briefly, then end cleanly.
+
+CAMERA / CINEMATIC MOVEMENT
+Use deliberate dolly-in, dolly-out, lateral truck moves, small scale changes, controlled parallax and intentional holds. The movement should feel like a carefully operated virtual camera, not a slideshow.
+- Every move must reveal a meaningful design detail.
+- Keep the visual direction spatially consistent.
+- Avoid sudden jumps, random movement, excessive rotations, constant floating, frantic parallax, and template-style transitions.
+- Allow panels to settle before moving to the next focal point.
+- Use a few strong camera moves rather than too many small effects.
+
+FOCAL TARGET AND ANCHOR POINTS — CRITICAL
+Do not scale the whole scene around its center by default.
+- Define a focal target for each zoom.
+- Keep the chosen component, note or screen detail anchored at the intended screen position while zooming.
+- Update camera translation and scale together to preserve the target.
+- Keep a consistent world coordinate system.
+- Separate camera transforms from individual asset transforms.
+- Set explicit transform origins for SVG/HTML layers that rotate or scale.
+- Prevent drift, jitter, anchor jumps, snapping, clipping and unexpected parallax.
+- Use smooth Bézier easing with deliberate handles and no sudden velocity changes.
+- Inspect the entire animation at full speed and check difficult moves frame by frame.
+- Do not claim the camera or anchors work correctly unless the animation has actually been previewed.
+
+TEXT AND SOUND
+Use very little on-screen text. No explanatory paragraphs or presentation slides. If sound is supported, use restrained interface clicks and subtle studio ambience; avoid cartoon sounds and exaggerated whooshes. Sound should be optional.
+
+IMPLEMENTATION
+1. Inspect the current project and asset folder.
+2. Reuse the supplied SVGs and any real project screens.
+3. Build a single continuous full-screen composition, not an interactive video player.
+4. Remove chapter cards, Next/Previous buttons, progress bars, timeline UI, counters and dashboard chrome.
+5. Implement stable focal-target camera zoom, dolly moves, explicit anchors and controlled easing.
+6. Run the actual animation, inspect it from start to finish, and fix awkward timing, anchor drift, unreadable details and generic AI-looking elements.
+7. Keep the project editable and organized.
+
+OUTPUT
+If video rendering is supported, export a clean 16:9 1920×1080 video at 24 or 30 fps. If only a browser preview is supported, say so clearly and provide the working preview; do not claim a rendered MP4 exists when it does not.
+
+FINAL ACCEPTANCE
+The film must look like a premium motion-design reel about my own UX/UI work, inspired by the reference's visual language but not copied. It must show research, wireframes, design system, UI states, prototype flow and final screens; use purposeful cinematic camera movement; have precise zoom anchoring; use minimal text; and contain no AI-icon aesthetic or player-dashboard controls.
+
+Start by inspecting the existing assets and project, then implement and test the actual animation. Do not stop after giving me a plan or a static mockup.

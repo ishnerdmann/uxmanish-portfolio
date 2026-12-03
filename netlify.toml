@@ -1,0 +1,13 @@
+# Netlify: build the Vite site from GitHub on every push
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page app: /work/slatesy, /about-experience etc. all load index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

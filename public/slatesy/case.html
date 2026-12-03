@@ -1,0 +1,220 @@
+
+
+<header class="hero rs" id="top">
+ <div class="stagearea">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="giant" id="giant" aria-hidden="true">Slatesy</div>
+  <div class="laptop" id="heroLap"><img src="/slatesy/images/hero-laptop.webp" alt="An open laptop, tilted mid-air, showing Slatesy's redesigned Employee Attendance screen" width="1300" height="1531"></div>
+  <div class="cue" aria-hidden="true">Scroll</div>
+ </div>
+ <div class="herotext apple">
+  <h1>One HR portal.<span>Every screen, redesigned.</span></h1>
+  <p>Slatesy is the HRM portal of Kindnesses System Inc., used every working day by employees and HR teams. It grew one module at a time, and each part looked different. I gave it a new brand and redesigned every screen, so attendance, people, payroll and expenses now work as one product.</p>
+  <div class="actions"><a class="pillbtn" href="#day">See the redesign</a><a class="more" href="#film">Watch the film <span aria-hidden="true">›</span></a></div>
+  <ul class="specs" aria-label="Project details"><li>UI/UX Designer</li><li>Kindnesses System Inc.</li><li>Web app</li><li>Figma</li><li>Rebrand + redesign</li></ul>
+ </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div>
+ <span>One sidebar for everything <i>✦</i></span><span>Status at a glance <i>✦</i></span><span>5 product areas <i>✦</i></span><span>Payroll made calm <i>✦</i></span><span>Rebranded from scratch <i>✦</i></span><span>Built on one component library <i>✦</i></span>
+ <span>One sidebar for everything <i>✦</i></span><span>Status at a glance <i>✦</i></span><span>5 product areas <i>✦</i></span><span>Payroll made calm <i>✦</i></span><span>Rebranded from scratch <i>✦</i></span><span>Built on one component library <i>✦</i></span>
+</div></div>
+
+<!-- FILM -->
+<section class="c" id="film">
+ <div class="wrap film">
+  <div class="rv"><div class="fframe"><video id="vid" src="/slatesy/images/film.mp4" poster="/slatesy/images/film-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="37-second product film of the redesigned Slatesy"></video></div></div>
+  <div class="rv">
+   <span class="pill">The 37-second film</span>
+   <h2>No time? Watch the film.</h2>
+   <p>The redesign told like a product launch: your whole HR day in one calm place, <b>attendance at a glance</b>, people <b>minus the paperwork</b>, trips <b>approved on the map</b>, and tax season in six simple cards.</p>
+   <div class="fctl"><button type="button" class="btn alt" id="vbtn">❚❚ Pause</button><button type="button" class="btn y" id="sbtn">♪ Sound on</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTEXT -->
+<section class="c" id="context">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 01 · The context</span><h2>A data company built an HR product.</h2><p>Slatesy sits in the same space as Zoho People: one portal where an organisation runs attendance, leave, people records, payroll, expenses and its own settings.</p></div>
+  <div class="ctx">
+   <div class="box rv"><span class="pill" style="margin-bottom:10px">The parent</span><h3>Kindnesses System Inc.</h3><p style="margin:0">Founded in 2022. A data infrastructure, software and data engineering company delivering data infrastructure, AI deployment, cloud engineering and custom application development.</p></div>
+   <div class="box dark rv"><span class="pill" style="margin-bottom:10px;color:#8DB5FB">The child</span><h3>Slatesy HRMS</h3><p style="margin:0">Its HR portal. My job: study the existing platform, then rebrand it and redesign every interface from scratch. A UI-led project, end to end, for the web app.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- DAY -->
+<section class="c" id="day">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 02 · The story</span><h2>Meet Robert. It's 9:02 on a Monday.</h2><p>Robert Allen is the HR manager you'll find in the corner of every Slatesy screen. His day is a stack of small HR jobs. <b>Tap through his day</b> and watch the redesign carry him from one to the next.</p></div>
+  <div class="dayw">
+   <div class="dleft">
+    <div class="day rv" id="dayList" role="tablist" aria-label="Robert's day"></div>
+    <div class="dctl"><button type="button" class="btn" id="dayNext">Next →</button><button type="button" class="btn alt" id="dayReset">Back to 9:02</button></div>
+   </div>
+   <div class="dview rv">
+    <div id="dayShot"></div>
+    <div class="box say" aria-live="polite" id="daySay"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="c" id="ba">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 03 · Where it started</span><h2>Same job. A very different screen.</h2><p>Before drawing anything, I sat with the live platform and studied it screen by screen. <b>Drag the handle</b> to compare the old attendance view with the new one.</p></div>
+  <div class="baw rv">
+   <div class="tb"><span><i style="background:#FF9EB1"></i>Before</span><span class="hint">← drag to compare →</span><span>After<i style="background:#86E3A8"></i></span></div>
+   <div class="ba" id="baBox" style="--x:50%">
+    <img src="/slatesy/images/legacy-ba.jpg" alt="Legacy Slatesy attendance screen" width="1163" height="828">
+    <img class="aft" src="/slatesy/images/after-ba.jpg" alt="Redesigned Slatesy attendance screen" width="1163" height="828">
+    <div class="handle" aria-hidden="true"></div>
+    <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare the old and new attendance screen">
+    <div class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+   </div>
+  </div>
+  <div class="banote rv"><div><b>Before</b>A heavy blue sidebar, mixed type sizes, numbers with no status language.</div><div><b>After</b>A light shell, one toolbar, colour-coded status chips.</div></div>
+ </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="c">
+ <div class="wrap center rv head">
+  <span class="pill">Chapter 04 · What the audit found</span>
+  <h2>Four problems we found.</h2>
+  <p>What the audit found. Tap a folder to pull out the fix.</p>
+ </div>
+ <div class="wrap">
+  <div class="fds">
+   <article class="fd rv" tabindex="0" role="button" aria-expanded="false" aria-label="Problem 1: Looked dated. Show the fix.">
+    <div class="fd-back"></div>
+    <div class="fd-paper"><div class="fd-ph"><span>Problem 01</span><em class="pre">Audit</em><em class="post">Fixed</em></div><div class="fd-pb"><small>The fix</small><b>Fresh new brand</b><p>Lexend type, a calm blue and lots of white space.</p></div></div>
+    <div class="fd-front"><div class="fd-top"><b>Looked dated</b><span class="fd-ic" aria-hidden="true">↑</span></div><span class="fd-d">Old blue blocks, mixed fonts</span><span class="fd-cta">Tap to see the fix</span></div>
+   </article>
+   <article class="fd rv" tabindex="0" role="button" aria-expanded="false" aria-label="Problem 2: Every page different. Show the fix.">
+    <div class="fd-back"></div>
+    <div class="fd-paper"><div class="fd-ph"><span>Problem 02</span><em class="pre">Audit</em><em class="post">Fixed</em></div><div class="fd-pb"><small>The fix</small><b>One shared layout</b><p>Same toolbar, table and filters in every module.</p></div></div>
+    <div class="fd-front"><div class="fd-top"><b>Every page different</b><span class="fd-ic" aria-hidden="true">↑</span></div><span class="fd-d">Filters kept moving around</span><span class="fd-cta">Tap to see the fix</span></div>
+   </article>
+   <article class="fd rv" tabindex="0" role="button" aria-expanded="false" aria-label="Problem 3: Hard to read. Show the fix.">
+    <div class="fd-back"></div>
+    <div class="fd-paper"><div class="fd-ph"><span>Problem 03</span><em class="pre">Audit</em><em class="post">Fixed</em></div><div class="fd-pb"><small>The fix</small><b>Clear status colours</b><p>Colour-coded chips for present, late and absent.</p></div></div>
+    <div class="fd-front"><div class="fd-top"><b>Hard to read</b><span class="fd-ic" aria-hidden="true">↑</span></div><span class="fd-d">Nothing flagged as urgent</span><span class="fd-cta">Tap to see the fix</span></div>
+   </article>
+   <article class="fd rv" tabindex="0" role="button" aria-expanded="false" aria-label="Problem 4: Rebuilt every time. Show the fix.">
+    <div class="fd-back"></div>
+    <div class="fd-paper"><div class="fd-ph"><span>Problem 04</span><em class="pre">Audit</em><em class="post">Fixed</em></div><div class="fd-pb"><small>The fix</small><b>One component library</b><p>Buttons, chips and tables built once, reused everywhere.</p></div></div>
+    <div class="fd-front"><div class="fd-top"><b>Rebuilt every time</b><span class="fd-ic" aria-hidden="true">↑</span></div><span class="fd-d">No reusable parts</span><span class="fd-cta">Tap to see the fix</span></div>
+   </article>
+  </div>
+  <div class="hmw rv">
+   <span class="pill">The question</span>
+   <h3>How might we make a dozen HR modules feel like one calm product that people can use without thinking?</h3>
+  </div>
+ </div>
+</section>
+
+<!-- PEOPLE -->
+<section class="c">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 05 · Who it's for</span><h2>Three people. One portal.</h2><p>The same screens serve very different needs. These three were in the room for every layout decision.</p></div>
+  <div class="ppl">
+   <div class="box card rv"><span class="who" style="background:var(--mint)">The employee</span><p class="q">“Let me mark my day and get back to work.”</p><ul><li>Attendance, leave and expenses in a few taps</li><li>Quick to read, quick to leave</li><li>Wants to know: did it go through?</li></ul></div>
+   <div class="box card rv"><span class="who" style="background:var(--yel)">The manager</span><p class="q">“Who's in, who's out, what's waiting for me?”</p><ul><li>Team status at a glance</li><li>Shifts, timesheets, trip approvals</li><li>Fast decisions, little digging</li></ul></div>
+   <div class="box card rv"><span class="who" style="background:var(--sky)">The HR admin</span><p class="q">“Payroll, policies, holidays. It all has to be right.”</p><ul><li>Dense configuration that stays clear</li><li>Rules per location and group</li><li>Fewer chances to make a mistake</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="c">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 06 · The approach</span><h2>From audit to handoff.</h2><p>Five steps, in order. Scroll and the line fills in.</p></div>
+  <div class="tl" id="tl"><div class="row"><div class="line"><i id="tlfill"></i></div>
+   <div class="m"><div class="dot">1</div><em>Study</em><h4>Audit</h4><p>Every live screen reviewed, issues and patterns listed.</p></div>
+   <div class="m"><div class="dot">2</div><em>Organise</em><h4>Structure</h4><p>Features grouped into clear areas and one side menu.</p></div>
+   <div class="m"><div class="dot">3</div><em>Brand</em><h4>Rebrand</h4><p>New colour, type, icons and spacing.</p></div>
+   <div class="m"><div class="dot">4</div><em>Build</em><h4>High fidelity</h4><p>Every module, with forms, modals and states.</p></div>
+   <div class="m"><div class="dot">5</div><em>Ship</em><h4>Annotate</h4><p>Key flows marked up for developers.</p></div>
+  </div></div>
+ </div>
+</section>
+
+<!-- IA -->
+<section class="c">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 07 · Finding the structure</span><h2>Thirty-plus features. Six clear homes.</h2><p>I mapped every feature and gave it one place to live. The side menu became the backbone of the app: sub-menus open in place, and the active page is always marked. <b>Pick a group.</b></p></div>
+  <div class="iaw">
+   <div class="nav rv"><img src="/slatesy/images/sidenav.jpg" alt="The redesigned Slatesy side navigation" width="250" height="828"></div>
+   <div class="rv iacol"><div class="ia" id="iaTabs" role="tablist" aria-label="Feature groups"></div><div class="box iapanel" id="iaPanel" aria-live="polite"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- IDENTITY -->
+<section class="c">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 08 · A new identity</span><h2>Lighter, calmer, one confident blue.</h2><p>The heavy blue blocks gave way to an airy shell with a single Slatesy blue for action. Status became a small language of tinted chips that reads in a glance. Behind it all sits a local component library, which I document as its own case study.</p></div>
+  <div class="idw">
+   <div class="sw rv"><i style="background:#387FF7"></i><div><b>Slatesy Blue</b>#387FF7</div></div>
+   <div class="sw rv"><i style="background:#111111"></i><div><b>Ink</b>#111111</div></div>
+   <div class="sw rv"><i style="background:#FAFAFB"></i><div><b>Surface</b>#FAFAFB</div></div>
+   <div class="sw rv"><i style="background:#E9F5EE"></i><div><b>Present</b>#E9F5EE</div></div>
+   <div class="sw rv"><i style="background:#FAF5E9"></i><div><b>Late</b>#FAF5E9</div></div>
+   <div class="sw rv"><i style="background:#FBF4F4"></i><div><b>Absent</b>#FBF4F4</div></div>
+  </div>
+  <figure class="box shot rv" style="margin-top:var(--gap)"><img src="/slatesy/images/status-real.jpg" alt="Status chips in the Employee Attendance table" loading="lazy" width="870" height="290"><figcaption><b>The status language</b>Present, Late and Absent as tinted chips, straight from the Employee Attendance screen.</figcaption></figure>
+ </div>
+</section>
+
+<!-- MODULES -->
+<section class="c" id="fix">
+ <div class="wrap">
+  <div class="rv head"><span class="pill">Chapter 09 · The redesign</span><h2>Module by module, on one grid.</h2><p>Same sidebar, same header, same toolbar, same components. Learn one screen and you know them all. <b>Pick a module.</b></p></div>
+  <div class="mods" id="mods" role="tablist" aria-label="Modules"></div>
+  <div class="box mview" id="mview" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- FINAL STRIP -->
+<section class="final" id="final">
+ <div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+   <div><span class="pill" style="color:#8DB5FB">Inside the app</span><h2>Every screen, one family.</h2><p style="margin:0">Drag, swipe or use the arrows.</p></div>
+   <div class="ctl"><button type="button" id="prev" aria-label="Previous screen">←</button><button type="button" id="nxt" aria-label="Next screen">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Final screens"></div>
+ </div>
+</section>
+
+<!-- OUTCOME + FAQ -->
+<section class="c" id="faq">
+ <div class="wrap">
+  <div class="center rv head"><span class="pill">Epilogue · What I took away</span><h2>The best HR tool is the one nobody thinks about.</h2></div>
+  <div class="cards three">
+   <div class="box rv" style="padding:24px"><h3>Consistency beats novelty</h3><p style="margin:0">In data-heavy tools a predictable pattern does more for people than a clever one-off.</p></div>
+   <div class="box rv" style="padding:24px"><h3>Design for two speeds</h3><p style="margin:0">Employees want in and out; admins want control. Each screen had to serve both.</p></div>
+   <div class="box rv" style="padding:24px"><h3>Systemise early</h3><p style="margin:0">Building the library alongside the screens kept a project this size consistent.</p></div>
+  </div>
+  <a class="figlink" href="https://www.figma.com/design/YYFik1ghsCYgau4Z3fyuMU/SLATESY--Copy-?node-id=721-2" target="_blank" rel="noopener">
+   <span class="fl-logo"><img src="/slatesy/images/figma-logo.svg" alt="" onerror="this.remove()"></span>
+   <small>See the full file</small>
+   <b>Open the Slatesy design in Figma</b>
+   <em>All screens, annotations and the design system <span aria-hidden="true">↗</span></em>
+  </a>
+  <div class="center rv head" style="margin-top:var(--sp)"><span class="pill">FAQ</span><h2>Good to know.</h2></div>
+  <div class="faq">
+   <details class="rv"><summary>What is Slatesy?</summary><p>An all-in-one HRM portal by Kindnesses System Inc., a data infrastructure and software company founded in 2022. Organisations use it for attendance, leave, people records, payroll, expenses and company settings.</p></details>
+   <details class="rv"><summary>What did the project cover?</summary><p>A full rebrand and a from-scratch redesign of every interface across the web app's product areas, all built on one local component library.</p></details>
+   <details class="rv"><summary>Where did the work start?</summary><p>With the live platform. I studied the existing screens one by one, listed what was inconsistent, then grouped every feature into a new structure before any visual design.</p></details>
+   <details class="rv"><summary>Is there a design system?</summary><p>Yes. Buttons, inputs, tables, status chips, tabs, the side navigation and colour scales live in a local library. It's shown in a separate case study.</p></details>
+   <details class="rv"><summary>Who is Robert Allen?</summary><p>The placeholder HR manager who appears in the screens. I use them here to tell the story of a working day. All names and data in the screens are sample content.</p></details>
+  </div>
+ </div>
+</section>
+
+
+
+

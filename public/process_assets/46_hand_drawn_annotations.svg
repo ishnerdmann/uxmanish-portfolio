@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#171714" flood-opacity=".16"/></filter>
+ <pattern id="grain" width="64" height="64" patternUnits="userSpaceOnUse">
+  <circle cx="7" cy="11" r=".8" fill="#776f61" opacity=".12"/><circle cx="42" cy="33" r=".7" fill="#776f61" opacity=".12"/>
+  <path d="M13 48 l10 -1 M38 8 l8 1" stroke="#776f61" stroke-width=".7" opacity=".10"/>
+ </pattern>
+</defs><rect width="100%" height="100%" fill="#e3ddcf"/>
+<rect x="35" y="35" width="1130" height="730" fill="#f5f0e3" stroke="#c9c1b2" filter="url(#shadow)"/>
+<text x="80" y="95" font-family="Courier New" font-size="18" letter-spacing="3" fill="#777267">ANNOTATIONS / 06</text>
+<text x="80" y="145" font-family="Georgia" font-size="38" fill="#292823">Notes from the working session</text>
+<rect x="140" y="210" width="920" height="390" fill="#fbf8ee" stroke="#c7bfaf" stroke-width="2"/>
+<rect x="190" y="260" width="320" height="100" fill="#d5e1d1" stroke="#aaa293"/>
+<path d="M190 390 H480 M190 415 H450 M190 440 H470" stroke="#b6ad9e" stroke-width="4"/>
+<rect x="590" y="260" width="410" height="260" fill="none" stroke="#777267" stroke-width="2"/>
+<path d="M620 300 H960 M620 330 H925 M620 360 H950 M620 390 H910" stroke="#b6ad9e" stroke-width="4"/>
+<path d="M165 240 C190 210 245 220 265 245" stroke="#b16c4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M255 232 l12 13 -17 5" stroke="#b16c4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="190" y="560" font-family="Georgia" font-size="25" fill="#b16c4f">Too much competing here.</text>
+<path d="M650 545 q80 20 160 0 t150 0" stroke="#b16c4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="80" y="700" font-family="Courier New" font-size="15" fill="#777267">USE SPARINGLY — REAL CURSOR MOVEMENT AND VOICEOVER DO THE REST</text>
+</svg>

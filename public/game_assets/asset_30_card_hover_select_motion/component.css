@@ -1,0 +1,2 @@
+/* Reusable animation snippet */
+.canvas-card{transition:transform .16s ease,box-shadow .16s ease}.canvas-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #2021261a}.canvas-card.is-selected{outline:2px solid #6558e8;outline-offset:2px}

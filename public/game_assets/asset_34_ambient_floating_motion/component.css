@@ -1,0 +1,2 @@
+/* Reusable animation snippet */
+@keyframes ambient-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}.ambient-float{animation:ambient-float 4s ease-in-out infinite}

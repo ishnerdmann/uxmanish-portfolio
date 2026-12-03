@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220" role="img" aria-labelledby="t d">
+<title id="t">Asset 29 — Onboarding / Tutorial Overlay</title><desc id="d">Onboarding / Tutorial Overlay visual component preview.</desc>
+<rect width="300" height="220" rx="16" fill="#F7F8FB"/>
+<g fill="#D8DAE3"><circle cx="15" cy="15" r="1"/><circle cx="285" cy="15" r="1"/><circle cx="15" cy="205" r="1"/><circle cx="285" cy="205" r="1"/></g>
+<rect x="36" y="38" width="228" height="150" rx="12" fill="#fff" stroke="#6558E8" stroke-width="2"/><circle cx="61" cy="64" r="13" fill="#EEEAFE"/><text x="61" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#6558E8">1</text><text x="83" y="61" font-size="12" font-weight="800" fill="#202126">Move around</text><text x="54" y="92" font-size="10" fill="#777B87">Hold Space and drag to pan.</text><text x="54" y="108" font-size="10" fill="#777B87">Scroll to zoom in or out.</text><rect x="54" y="137" width="69" height="25" rx="7" fill="#6558E8"/><text x="88" y="153" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Got it</text>
+<text x="150" y="207" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#777B87">29 / 38 · ONBOARDING / TUTORIAL OVERLAY</text></svg>

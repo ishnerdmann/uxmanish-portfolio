@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+<title>Lavender Sticky Note</title>
+<desc>Blank lavender sticky note with a soft shadow, subtle paper edge, and editable space reserved for text.</desc>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#1A2740" flood-opacity=".13"/></filter></defs>
+<g filter="url(#shadow)"><rect x="22" y="18" width="276" height="204" rx="3" fill="#D8CCFF" stroke="#B4A2F0" stroke-width="1.5"/><path d="M23 19 H297" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2"/><path d="M24 219 H296" stroke="#B4A2F0" stroke-opacity=".55" stroke-width="1"/></g>
+</svg>

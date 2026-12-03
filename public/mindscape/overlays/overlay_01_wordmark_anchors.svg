@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>overlay_01_wordmark_anchors.svg</title><desc>Transparent motion alignment overlay. Animate opacity and scale independently.</desc>
+<g fill="none" stroke="#4C82B8" stroke-width="2" opacity=".9">
+<rect x="300" y="360" width="1320" height="360" stroke-dasharray="10 10"/>
+<line x1="960" y1="220" x2="960" y2="860" stroke-dasharray="7 9"/>
+<line x1="240" y1="540" x2="1680" y2="540" stroke-dasharray="7 9"/>
+<circle cx="960" cy="540" r="12" fill="#4C82B8"/>
+<circle cx="300" cy="360" r="9" fill="#4C82B8"/><circle cx="1620" cy="720" r="9" fill="#4C82B8"/>
+</g></svg>

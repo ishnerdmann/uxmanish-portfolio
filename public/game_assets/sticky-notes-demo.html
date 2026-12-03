@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset 06 — Editable Sticky Notes</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dce3ed;--accent:#7657f6}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:#f5f7fb;color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:1100px;margin:auto}h1{font-size:22px;letter-spacing:-.035em;margin:0 0 5px}p{margin:0;color:var(--muted)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px;white-space:nowrap}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:#b7a8ff;background:#faf9ff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.board{position:relative;min-height:550px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fcfdff;background-image:radial-gradient(#c0ccdd 1px,transparent 1px);background-size:22px 22px}
+.sticky-note{position:absolute;width:190px;min-height:150px;padding:18px 16px 14px;border:1px solid var(--edge);border-radius:3px;background:var(--paper);box-shadow:0 7px 18px #17203316;cursor:grab;user-select:none;touch-action:none;display:flex;flex-direction:column;gap:8px}
+.sticky-note:active{cursor:grabbing}.sticky-note.selected{outline:2px solid var(--accent);outline-offset:3px}
+.note-title{font-size:14px;font-weight:750;letter-spacing:-.01em;outline:none;min-height:20px;cursor:text;user-select:text}
+.note-body{font-size:13px;line-height:1.45;outline:none;min-height:54px;white-space:pre-wrap;cursor:text;user-select:text;overflow-wrap:anywhere}
+.note-title:empty:before,.note-body:empty:before{content:attr(data-placeholder);color:#7c8799;opacity:.8}
+.note-meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#596579;opacity:.8}
+.handle{width:18px;height:18px;border-radius:5px;background:#ffffffa6;display:inline-grid;place-items:center;font-size:12px;cursor:grab}
+.note-yellow{--paper:#ffed9d;--edge:#e4c85b;left:40px;top:45px;transform:rotate(-2deg)}
+.note-pink{--paper:#ffc8e4;--edge:#e7a0c5;left:275px;top:92px;transform:rotate(2deg)}
+.note-mint{--paper:#c7f2d6;--edge:#8fd5ac;left:515px;top:55px;transform:rotate(-1deg)}
+.note-lavender{--paper:#d8ccff;--edge:#b4a2f0;left:755px;top:100px;transform:rotate(2deg)}
+.note-white{--paper:#fff;--edge:#dce3ed;left:390px;top:320px;transform:rotate(-1deg)}
+.help{font-size:12px;color:var(--muted);margin-top:12px}kbd{background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media(max-width:600px){body{padding:12px}header{display:block}.pill{display:inline-block;margin-top:8px}.board{min-height:760px}.sticky-note{width:160px;min-height:140px}.note-yellow{left:18px;top:25px}.note-pink{left:190px;top:60px}.note-mint{left:18px;top:240px}.note-lavender{left:190px;top:280px}.note-white{left:70px;top:500px}}
+</style></head>
+<body><main class="app">
+<header><div><h1>Asset 06 — Sticky Notes</h1><p>Five colors, editable text, drag-and-drop positioning, and keyboard support.</p></div><div class="pill" id="count">5 notes</div></header>
+<div class="toolbar">
+<button data-add="yellow">＋ Yellow note</button><button data-add="pink">＋ Pink note</button><button data-add="mint">＋ Mint note</button><button data-add="lavender">＋ Lavender note</button><button data-add="white">＋ White note</button><button id="reset">Reset demo</button>
+</div>
+<section class="board" id="board" aria-label="Sticky note workspace">
+  <article class="sticky-note note-yellow" tabindex="0" aria-label="Yellow sticky note">
+    <div class="note-title" contenteditable="true" data-placeholder="Add a title">Big idea ✨</div><div class="note-body" contenteditable="true" data-placeholder="Write your thought...">Start with one small thought and build from there.</div><div class="note-meta"><span>YELLOW NOTE</span><span class="handle" aria-hidden="true">⠿</span></div>
+  </article>
+  <article class="sticky-note note-pink" tabindex="0" aria-label="Pink sticky note">
+    <div class="note-title" contenteditable="true" data-placeholder="Add a title">Explore ↗</div><div class="note-body" contenteditable="true" data-placeholder="Write your thought...">What if we tried a completely different direction?</div><div class="note-meta"><span>PINK NOTE</span><span class="handle" aria-hidden="true">⠿</span></div>
+  </article>
+  <article class="sticky-note note-mint" tabindex="0" aria-label="Mint sticky note">
+    <div class="note-title" contenteditable="true" data-placeholder="Add a title">Next steps</div><div class="note-body" contenteditable="true" data-placeholder="Write your thought...">Prototype, test, learn, repeat.</div><div class="note-meta"><span>MINT NOTE</span><span class="handle" aria-hidden="true">⠿</span></div>
+  </article>
+  <article class="sticky-note note-lavender" tabindex="0" aria-label="Lavender sticky note">
+    <div class="note-title" contenteditable="true" data-placeholder="Add a title">Puzzle piece</div><div class="note-body" contenteditable="true" data-placeholder="Write your thought...">Connect this idea to the bigger picture.</div><div class="note-meta"><span>LAVENDER NOTE</span><span class="handle" aria-hidden="true">⠿</span></div>
+  </article>
+  <article class="sticky-note note-white" tabindex="0" aria-label="White sticky note">
+    <div class="note-title" contenteditable="true" data-placeholder="Add a title">Open question</div><div class="note-body" contenteditable="true" data-placeholder="Write your thought...">What do we still need to find out?</div><div class="note-meta"><span>WHITE NOTE</span><span class="handle" aria-hidden="true">⠿</span></div>
+  </article>
+</section>
+<p class="help">Edit text directly. Drag a note from its non-text area to move it. Use <kbd>Tab</kbd> to focus a note and arrow keys to nudge the selected note by 5px (Shift + arrows = 20px).</p>
+</main>
+<script>
+(() => {
+const board=document.getElementById('board');let selected=null;let drag=null;let z=10;
+function select(note){document.querySelectorAll('.sticky-note').forEach(n=>n.classList.toggle('selected',n===note));selected=note;if(note)note.style.zIndex=++z;}
+function makeNote(color,title='New idea',body='Write your thought...'){
+ const note=document.createElement('article');note.className=`sticky-note note-${color}`;note.tabIndex=0;note.setAttribute('aria-label',`${color} sticky note`);
+ note.style.left=`${20+Math.random()*Math.max(20,board.clientWidth-220)}px`;note.style.top=`${20+Math.random()*Math.max(20,board.clientHeight-190)}px`;note.style.transform=`rotate(${(Math.random()*4-2).toFixed(1)}deg)`;
+ note.innerHTML=`<div class="note-title" contenteditable="true" data-placeholder="Add a title"></div><div class="note-body" contenteditable="true" data-placeholder="Write your thought..."></div><div class="note-meta"><span>${color.toUpperCase()} NOTE</span><span class="handle" aria-hidden="true">⠿</span></div>`;
+ note.querySelector('.note-title').textContent=title;note.querySelector('.note-body').textContent=body;board.append(note);wire(note);select(note);updateCount();return note;
+}
+function wire(note){
+ note.addEventListener('pointerdown',e=>{
+  if(e.target.closest('[contenteditable="true"]')){select(note);return;}
+  if(e.button!==0)return;e.preventDefault();select(note);drag={note,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,left:parseFloat(note.style.left)||note.offsetLeft,top:parseFloat(note.style.top)||note.offsetTop};
+  note.setPointerCapture(e.pointerId);
+ });
+ note.addEventListener('pointermove',e=>{if(!drag||drag.note!==note||drag.pointerId!==e.pointerId)return;note.style.left=`${drag.left+e.clientX-drag.startX}px`;note.style.top=`${drag.top+e.clientY-drag.startY}px`;});
+ const end=()=>{if(drag&&drag.note===note)drag=null;};note.addEventListener('pointerup',end);note.addEventListener('pointercancel',end);
+ note.addEventListener('focus',()=>select(note));
+ note.addEventListener('keydown',e=>{
+  if(e.target.isContentEditable)return;const step=e.shiftKey?20:5;let dx=0,dy=0;
+  if(e.key==='ArrowLeft')dx=-step;else if(e.key==='ArrowRight')dx=step;else if(e.key==='ArrowUp')dy=-step;else if(e.key==='ArrowDown')dy=step;else return;
+  e.preventDefault();note.style.left=`${(parseFloat(note.style.left)||note.offsetLeft)+dx}px`;note.style.top=`${(parseFloat(note.style.top)||note.offsetTop)+dy}px`;
+ });
+}
+function updateCount(){document.getElementById('count').textContent=`${board.querySelectorAll('.sticky-note').length} notes`;}
+document.querySelectorAll('.sticky-note').forEach(wire);
+document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>makeNote(btn.dataset.add)));
+document.getElementById('reset').addEventListener('click',()=>location.reload());
+board.addEventListener('pointerdown',e=>{if(e.target===board)select(null)});
+updateCount();
+window.StickyNotes={makeNote,select,getSelected:()=>selected,updateCount};
+})();
+</script></body></html>

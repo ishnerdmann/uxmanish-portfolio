@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#171714" flood-opacity=".16"/></filter>
+ <pattern id="grain" width="64" height="64" patternUnits="userSpaceOnUse">
+  <circle cx="7" cy="11" r=".8" fill="#776f61" opacity=".12"/><circle cx="42" cy="33" r=".7" fill="#776f61" opacity=".12"/>
+  <path d="M13 48 l10 -1 M38 8 l8 1" stroke="#776f61" stroke-width=".7" opacity=".10"/>
+ </pattern>
+</defs><rect width="100%" height="100%" fill="#e3ddcf"/>
+<rect x="35" y="35" width="1130" height="730" fill="#242521" stroke="#393a33" filter="url(#shadow)"/>
+<text x="80" y="95" font-family="Courier New" font-size="18" letter-spacing="3" fill="#b7f36b">FOCUS / 05</text>
+<text x="80" y="145" font-family="Georgia" font-size="38" fill="#f3efdf">Direct attention with motion</text>
+<rect x="170" y="210" width="850" height="400" fill="#30312b" stroke="#55564c" stroke-width="2"/>
+<rect x="240" y="275" width="300" height="220" fill="#f3efdf" stroke="#8c897d" stroke-width="2"/>
+<text x="275" y="320" font-family="Courier New" font-size="15" fill="#777267">EARLY DIRECTION</text>
+<path d="M275 350 H500 M275 375 H465 M275 400 H485" stroke="#aaa293" stroke-width="4"/>
+<rect x="620" y="275" width="330" height="220" fill="#b7f36b" stroke="#d4efb1" stroke-width="2"/>
+<text x="655" y="330" font-family="Georgia" font-size="30" fill="#252620">Clear next step</text>
+<path d="M655 360 H910 M655 385 H875" stroke="#6c8750" stroke-width="4"/>
+<path d="M580 390 C600 370 610 365 625 365" stroke="#f3efdf" stroke-width="3" fill="none"/>
+<path d="M610 355 L625 365 L611 375" stroke="#f3efdf" stroke-width="3" fill="none"/>
+<path d="M1000 550 l-18 -35 -5 25 -20 -10 31 42 4 -23 Z" fill="#f3efdf" stroke="#101010" stroke-width="2"/>
+<circle cx="785" cy="390" r="135" fill="none" stroke="#b7f36b" stroke-width="2" stroke-dasharray="8 8" opacity=".8"/>
+<text x="80" y="700" font-family="Courier New" font-size="15" fill="#b7b7a8">ZOOM TO THE DECISION, NOT TO RANDOM DETAIL</text>
+</svg>

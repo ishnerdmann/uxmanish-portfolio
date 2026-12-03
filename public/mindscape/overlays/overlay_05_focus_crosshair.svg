@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>overlay_05_focus_crosshair.svg</title><desc>Transparent motion alignment overlay. Animate opacity and scale independently.</desc>
+<g fill="none" stroke="#B7F36B" stroke-width="2" opacity=".95">
+<line x1="960" y1="450" x2="960" y2="630"/><line x1="870" y1="540" x2="1050" y2="540"/>
+<circle cx="960" cy="540" r="28" stroke-dasharray="5 6"/><circle cx="960" cy="540" r="5" fill="#B7F36B"/>
+</g></svg>

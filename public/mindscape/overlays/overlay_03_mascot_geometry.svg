@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>overlay_03_mascot_geometry.svg</title><desc>Transparent motion alignment overlay. Animate opacity and scale independently.</desc>
+<g fill="none" stroke="#A7C6E4" stroke-width="3" opacity=".92">
+<circle cx="820" cy="440" r="170"/><circle cx="820" cy="440" r="125" stroke-dasharray="8 8"/>
+<circle cx="1120" cy="500" r="190"/><line x1="500" y1="620" x2="1390" y2="620"/>
+<line x1="820" y1="210" x2="820" y2="790" stroke-dasharray="8 8"/>
+<line x1="450" y1="440" x2="1430" y2="440" stroke-dasharray="8 8"/>
+</g></svg>

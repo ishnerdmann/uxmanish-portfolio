@@ -1,0 +1,32 @@
+# Dependencies and build output (Netlify builds these itself)
+node_modules/
+dist/
+
+# Mac / editor files
+.DS_Store
+*.log
+
+# Local-only working folders (not part of the live site)
+_backup_before_slatesy/
+asset_05_ambient_elements_bundle 2/
+asset_06_sticky_notes_bundle/
+asset_07_idea_cards_bundle (1)/
+asset_09_image_cards_bundle/
+asset_10_link_preview_cards_bundle/
+creative_game_assets_11_38_bundle/
+h&m Case study/
+hm-case-study/
+slatesy Case study/
+manish_design_process_assets/
+manish_design_process_assets_v2/
+manish_ux_process_motion_kit/
+mindscape_process_motion_asset_pack/
+paper_snippet.pdf
+research_paper.pdf
+minimap-demo.html
+minimap-preview.svg
+canvas-*.svg
+PortfolioServer.java
+server.py
+README.txt
+Run Portfolio.command

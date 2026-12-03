@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #141413;
+    --text-primary: #F3F2EE;
+    --accent: #789440;
+    --accent-hover: #8EA84E;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+    --bg-primary: #FAF9F5;
+    --text-primary: #191817;
+    --accent: #55682F;
+    --accent-hover: #455724;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #141413;
+}
+html.light ::-webkit-scrollbar-track {
+  background: #FAF9F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E2C28;
+  border-radius: 9999px;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #DCDAD3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #789440;
+}
+
+/* Character Avatar Styles */
+.avatar-pupil-layer {
+  transform-origin: center center;
+  transition: transform 0.04s cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+/* Subtle olive blur effect */
+.ambient-glow {
+  background: radial-gradient(circle, rgba(120, 148, 64, 0.12) 0%, rgba(85, 104, 47, 0.03) 50%, transparent 80%);
+}
+
+/* Glassmorphism nav container */
+.glass-pill {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.cls-1 {
+  fill: #FFFFFF !important;
+}
+
+/* Vintage Toggle Switch Clean Reset - No focus rings or outlines */
+#nav-vintage-toggle-btn,
+#nav-vintage-toggle-btn:focus,
+#nav-vintage-toggle-btn:focus-visible,
+#nav-vintage-toggle-btn:active {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Endless Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+}
+

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220" role="img" aria-labelledby="t d">
+<title id="t">Asset 11 — Image Upload &amp; Drop Zone</title><desc id="d">Image Upload &amp; Drop Zone visual component preview.</desc>
+<rect width="300" height="220" rx="16" fill="#F7F8FB"/>
+<g fill="#D8DAE3"><circle cx="15" cy="15" r="1"/><circle cx="285" cy="15" r="1"/><circle cx="15" cy="205" r="1"/><circle cx="285" cy="205" r="1"/></g>
+<rect x="42" y="45" width="216" height="130" rx="15" fill="#fff" stroke="#D8D9E5" stroke-width="2" stroke-dasharray="7 6"/><circle cx="150" cy="83" r="22" fill="#EEEAFE"/><path d="M150 96V71m-9 9 9-9 9 9" fill="none" stroke="#6558E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="130" text-anchor="middle" font-size="13" fill="#202126" font-weight="700">Drop images here</text><text x="150" y="150" text-anchor="middle" font-size="10" fill="#777B87">PNG · JPG · WEBP</text>
+<text x="150" y="207" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#777B87">11 / 38 · IMAGE UPLOAD &amp; DROP ZONE</text></svg>

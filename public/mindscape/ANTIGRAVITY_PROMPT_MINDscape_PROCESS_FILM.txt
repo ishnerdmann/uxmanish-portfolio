@@ -1,0 +1,49 @@
+ANTIGRAVITY PROMPT — MINDscape BRAND IDENTITY PROCESS FILM
+
+Act as a senior motion designer and animation engineer. Build a polished 30–36 second motion-design film showing the design process for the supplied Mindscape brand identity. This is a process film, not a website, not a player UI, and not a generic portfolio slideshow.
+
+IMPORTANT: Use the uploaded images in `source_images` and the corresponding prepared images in `process_frames`. Do not invent replacement artwork. The original Mindscape mascot, wordmark, blue/yellow palette, sketches, mockups and brand manual pages are the actual project and must remain recognizable.
+
+START BY INSPECTING
+1. Inspect all files in `source_images`, `process_frames`, `overlays` and `motion_guides`.
+2. Read `MOTION_TIMING_AND_ANCHOR_GUIDE.txt`.
+3. Use the contained 16:9 frames as the main scene images and transparent SVG overlays as separate layers.
+4. Preserve source images. Do not overwrite or regenerate them.
+
+STORY
+Create one continuous visual journey:
+- Open on the project header / brand world.
+- Move into hand-drawn mascot exploration and process photography.
+- Reveal the refined logotype.
+- Show the clear-space construction with thin guide lines.
+- Transition to the landscape lockup and alignment grid.
+- Show the portrait lockup and its construction.
+- Move into the app icon mockup.
+- Return to the finished identity and end on the thank-you frame or project thumbnail.
+
+VISUAL STYLE
+Premium Behance identity-film aesthetic. Calm, precise, minimal, editorial. Use the original deep blue and soft yellow brand colors. Thin construction lines should feel like a designer revealing real alignment work. Use the existing source imagery rather than AI-generated iconography. No AI icons, emojis, generic stock symbols, random particles, excessive glow, fake holograms, fake logos, or generic UI panels.
+
+CAMERA MOTION
+Use purposeful dolly-in, dolly-out, slow lateral camera moves and restrained scale changes. Camera motion should reveal the artwork and process details, not decorate empty space. Use long enough holds for the viewer to understand each stage. Keep transitions visually connected.
+
+ANCHOR POINTS — CRITICAL
+- Use a consistent 1920x1080 composition.
+- Set explicit focal targets for every zoom: wordmark center, mascot center, lockup alignment point, and app icon center.
+- When zooming, adjust camera scale and translation together so the target remains anchored at its intended screen position.
+- Do not scale the entire scene around the default center.
+- Keep source-image transforms and camera transforms separate.
+- Keep construction overlays on independent transparent layers with their own transform origins.
+- Animate overlays in after the relevant artwork settles.
+- Avoid jitter, anchor drift, unexpected cropping, snapping and sudden speed changes.
+- Use smooth cubic Bézier easing; no bounce, elastic motion or over-animated parallax.
+- Preview every camera move at full speed and fix any visible drift.
+
+NO EXTRA UI
+Do not add a timeline, progress bar, scene counter, Next/Previous buttons, chapter cards, cursor, player controls, fake software interface or large explanatory paragraphs. Use only the typography already present in the source images; add at most a few small tasteful labels if absolutely necessary.
+
+BUILD AND TEST
+Implement the actual animation in the existing workspace. Keep it editable and organized. Preview the complete film from start to finish, adjust timing and anchor points, and check readability at 100% playback size. Do not stop at a plan or static mockup.
+
+DELIVERY
+If the environment supports rendering, export a clean 1920x1080 MP4 at 24 or 30 fps. If not, provide a working full-screen animated preview and be honest that it is not a rendered MP4. The result must showcase the real Mindscape identity design process and feel like a carefully art-directed motion piece, not AI-generated content.

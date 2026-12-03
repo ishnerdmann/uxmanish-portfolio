@@ -1,0 +1,2 @@
+/* Reusable animation snippet */
+@keyframes snap-in{0%{transform:scale(1.035)}65%{transform:scale(.99)}100%{transform:scale(1)}}.is-snapping{animation:snap-in .18s cubic-bezier(.2,.8,.2,1)}

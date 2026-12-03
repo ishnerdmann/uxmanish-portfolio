@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H&amp;M Checkout Redesign — Case Study</title>
+<meta name="description" content="A playful, interactive UX case study: redesigning H&M's mobile checkout so shoppers finish what they started.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@700&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful and confident, like a game's landing page. Short punchy headlines, the research still exact.
+   IDEA: the case study is a game you play. A checkout simulator, flip cards, a mood-meter mascot, a story timeline.
+   PICTURE: a playable phone that runs Aanya's old checkout and then the redesign, side by side with a mood meter.
+   COLOUR and TYPE: cream #FFF4E8, ink #0d0d0d, H&M red #D5010F leads; yellow, pink and mint only as card colours. Archivo 900, wide, for headlines.
+   LAYOUT: chunky bordered cards with hard offset shadows, outlined pill labels, a loading screen, a scroll tab on the right edge. */
+:root{color-scheme:light;--cream:#FAF8F5;--ink:#111111;--accent:#C32922;--red:#D5010F;--yel:#FFC83D;--pink:#FF9EB1;--mint:#86E3A8;--sky:#9FD3FF;--soft:#4a4744;--sh:5px 5px 0 var(--ink);--b:2.5px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:112%;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,74px)}
+h2{font-size:clamp(32px,4.6vw,58px);margin-bottom:18px}
+h3{font-size:24px;margin-bottom:8px}
+h4{font-size:18px;margin-bottom:6px}
+p{margin:0 0 16px;max-width:64ch;color:var(--soft)}
+b,strong{color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+section{padding:clamp(72px,10vw,140px) 0}
+.center{text-align:center}.center p{margin-inline:auto}
+.pill{display:inline-block;font:700 14px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.tag{display:inline-block;font-weight:800;font-stretch:115%;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:var(--b);border-radius:999px;padding:6px 16px;background:#fff;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
+.box{background:#fff;border:var(--b);border-radius:20px;box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:var(--b);border-radius:14px;background:var(--red);color:#fff;font:800 16px Archivo,sans-serif;font-stretch:110%;text-decoration:none;box-shadow:var(--sh);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.y{background:var(--yel);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rv{transition:opacity .6s,transform .6s}
+.js .rv{opacity:0;transform:translateY(24px)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+
+
+/* site header (matches manish chandra joshi portfolio) */
+.site{background:var(--cream)}
+.site .wrap{padding-top:34px}
+.site .bar{display:flex;align-items:center;gap:24px;min-height:44px}
+.site .name{font:500 17px/1 Outfit,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.site nav{margin-left:auto;display:flex;align-items:center;gap:34px}
+.site nav a{font:400 16px/1 Outfit,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:12px 0}
+.site nav a:hover{color:var(--accent)}
+.site .back{display:inline-flex;align-items:center;gap:12px;margin-top:38px;font:400 18px/1 Outfit,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--accent);text-decoration:none;padding:10px 0;background:none;border:0;cursor:pointer}
+.site .back:hover span{text-decoration:underline;text-underline-offset:4px}
+.site .eyebrow{font:700 14px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:24px 0 40px}
+.tgl{position:relative;width:68px;height:30px;border-radius:999px;border:0;cursor:pointer;margin-left:10px;padding:0;
+ background:linear-gradient(180deg,#f1eee8,#d6d1c7);box-shadow:0 2px 4px rgba(0,0,0,.18),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.12)}
+.tgl::before,.tgl::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bbb,#777)}
+.tgl::before{left:6px}.tgl::after{right:6px}
+.tgl .trk{position:absolute;left:14px;right:14px;top:8px;bottom:8px;border-radius:999px;background:linear-gradient(180deg,#151515,#3a3a3a);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.tgl .knob{position:absolute;top:4px;left:34px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e1a92b 55%,#9a6a0c);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 -1px 2px rgba(0,0,0,.25);transition:left .25s cubic-bezier(.3,1.4,.5,1)}
+.tgl .knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:9px;margin-left:-1.5px;border-radius:2px;background:#6b4a08}
+.tgl .led{position:absolute;left:12px;top:-3px;width:6px;height:6px;border-radius:50%;background:#e8621f;box-shadow:0 0 6px 2px rgba(232,98,31,.6);transition:opacity .2s}
+.tgl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[data-theme=dark] .tgl .knob{left:12px}
+[data-theme=dark] .tgl .led{opacity:.25}
+@media(max-width:600px){.site .name{font-size:14px;letter-spacing:.1em}.site nav{gap:16px}.site nav a{font-size:13px}.tgl{margin-left:0}.site .eyebrow{font-size:12px;letter-spacing:.16em}}
+
+/* dark mode, switched by the header toggle */
+[data-theme=dark]{--cream:#121211;--ink:#F2EFEA;--soft:#bdb8b1;color-scheme:dark}
+[data-theme=dark] body{background:#121211}
+[data-theme=dark] .box,[data-theme=dark] .methods span,[data-theme=dark] .reelchips span,[data-theme=dark] .etabs button:not(.on),[data-theme=dark] .stages button:not(.on),[data-theme=dark] .mode button:not(.on),[data-theme=dark] .faq details,[data-theme=dark] .flip .bk,[data-theme=dark] .tl .m .dot,[data-theme=dark] .btn.alt{background:#1e1e1c;color:var(--ink)}
+[data-theme=dark] .stages button.on{color:#111}
+[data-theme=dark] .mode button.on,[data-theme=dark] .etabs button.on{background:var(--ink);color:#111}
+[data-theme=dark] .flip .bk p{color:var(--ink)}
+[data-theme=dark] .flip .f{color:#111}
+[data-theme=dark] .phone,[data-theme=dark] .phone .scr{color:#111}
+[data-theme=dark] .needs div,[data-theme=dark] .cmp .hm,[data-theme=dark] .cmp .hm p,[data-theme=dark] .jd .g div:nth-child(3),[data-theme=dark] .jd .g div:nth-child(4),[data-theme=dark] .needs b{color:#111}
+[data-theme=dark] .needs div b{color:#111}
+[data-theme=dark] .hmw,[data-theme=dark] .final{background:#000}
+[data-theme=dark] .mq{background:#000;color:#FAF8F5}
+[data-theme=dark] .tl .line{background:#3a3a37}
+[data-theme=dark] .tl .m.on .dot{background:var(--red);color:#fff}
+[data-theme=dark] .pview .pic,[data-theme=dark] .solves{background:#121211}
+[data-theme=dark] .strip .im{background:#121211}
+[data-theme=dark] .ptabs button b,[data-theme=dark] .ptabs button small{color:inherit}
+[data-theme=dark] .pill{color:#ff6b63}
+[data-theme=dark] .site .back,[data-theme=dark] .site .eyebrow{color:#ff6b63}
+[data-theme=dark] .shot figcaption{color:var(--soft)}
+[data-theme=dark] .say{color:var(--soft)}
+[data-theme=dark] .phone b,[data-theme=dark] .phone strong,[data-theme=dark] .jd .g div:nth-child(3) b,[data-theme=dark] .jd .g div:nth-child(4) b,[data-theme=dark] .cmp .hm b,[data-theme=dark] .cmp .hm h4,[data-theme=dark] .needs b,[data-theme=dark] .flip .f b{color:#111}
+[data-theme=dark] .btn.y{color:#111}
+[data-theme=dark] .strip figure{background:#1e1e1c;border-color:#1e1e1c}
+[data-theme=dark] .strip figcaption b{color:#F2EFEA}
+[data-theme=dark] .strip figcaption{color:#bdb8b1}
+
+
+/* nav + scroll tab */
+
+/* hero */
+.hero{background:var(--red);color:#fff;border-bottom:var(--b);overflow:clip;padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px);background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.5px);background-size:26px 26px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+.hero h1{color:#fff}
+.hero p{color:#ffe3e5;font-size:clamp(18px,1.6vw,21px);margin:22px 0 30px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.hero .facts span{border:2px solid #fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.fan{position:relative;height:clamp(400px,40vw,540px);max-width:560px;width:100%;margin-left:auto}
+.fan .c{position:absolute;top:50%;height:82%;aspect-ratio:640/1387;border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:7px 7px 0 var(--ink);background:#fff;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.fan .c img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.fan .c1{left:2%;transform:translateY(-46%) rotate(-9deg)}
+.fan .c2{left:50%;z-index:2;transform:translate(-50%,-52%)}
+.fan .c3{right:2%;transform:translateY(-46%) rotate(9deg)}
+.fan:hover .c1{transform:translateY(-48%) translateX(-4%) rotate(-12deg)}
+.fan:hover .c3{transform:translateY(-48%) translateX(4%) rotate(12deg)}
+.fan:hover .c2{transform:translate(-50%,-55%) scale(1.03)}
+.dev{border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;aspect-ratio:640/1387;box-shadow:6px 6px 0 var(--ink);flex:none}
+.dev img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* marquee */
+.mq{background:var(--ink);color:var(--cream);overflow:hidden;border-bottom:var(--b);padding:14px 0}
+.mq div{display:flex;gap:40px;width:max-content;animation:mq 28s linear infinite;font-weight:900;font-stretch:120%;font-size:20px;white-space:nowrap}
+.mq i{color:var(--red);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reel */
+.reel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,7vw,110px);align-items:center}
+.reelvid{display:flex;justify-content:center}
+.vframe{width:min(380px,80vw);aspect-ratio:9/16;border:4px solid var(--ink);border-radius:36px;overflow:hidden;background:var(--ink);box-shadow:10px 10px 0 var(--red);transform:rotate(-3deg)}
+.vframe video{width:100%;height:100%;object-fit:cover;display:block}
+.reelchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.reelchips span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700}
+/* story / simulator */
+.story{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,6vw,90px);align-items:center}
+.sim{display:grid;grid-template-columns:auto minmax(240px,1fr);gap:22px;align-items:start}
+.phone{width:min(300px,72vw);border:3px solid var(--ink);border-radius:38px;background:#fff;box-shadow:8px 8px 0 var(--ink);padding:12px;position:relative}
+.phone .scr{border:2px solid var(--ink);border-radius:28px;min-height:470px;padding:18px 16px;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.phone .bar{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:6px}
+.phone .promo{font-size:9.5px;color:var(--red);font-weight:600;line-height:1.3;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:12px}
+.phone h5{font:900 22px Archivo,sans-serif;font-stretch:125%;margin:0 0 12px;letter-spacing:-.01em}
+.phone .item{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:13px}
+.phone .item i{width:54px;height:64px;border-radius:6px;background:linear-gradient(160deg,#2c3550,#151a29);flex:none}
+.phone .ln{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;white-space:nowrap}
+.phone .ln.t{font-weight:800;border-top:1.5px dashed #bbb;margin-top:6px;padding-top:9px;font-size:15px}
+.phone .ln.new{color:var(--red);font-weight:800;animation:pop .5s}
+.phone .ok{color:#14833f}
+.phone .fld{border:1.5px solid #bbb;border-radius:6px;padding:8px 10px;font-size:12px;margin-bottom:8px;display:flex;justify-content:space-between}
+.phone .fld.g{border-color:#14833f}.phone .fld.r{border-color:var(--red);color:var(--red)}
+.phone .note{font-size:11px;color:#777;margin:4px 0 8px}
+.phone .logos{display:flex;gap:6px;margin:10px 0}.phone .logos span{border:1.5px solid #ccc;border-radius:5px;font-size:10px;font-weight:800;padding:3px 6px}
+.phone .cta{margin-top:auto;background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:13px;padding:12px;border-radius:4px}
+.phone .cta.off{background:#d8d8d8;color:#888}
+.phone .end{margin:auto 0;text-align:center}
+.phone .end b{display:block;font:900 26px Archivo,system-ui,sans-serif;font-stretch:120%;margin:10px 0 6px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.side{display:flex;flex-direction:column;gap:16px}
+.mode{display:flex;border:var(--b);border-radius:14px;overflow:hidden;box-shadow:3px 3px 0 var(--ink);background:#fff}
+.mode button{flex:1;min-height:48px;border:0;background:#fff;font:800 14px Archivo,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.mode button.on{background:var(--ink);color:#fff}
+.meter{padding:16px}
+.meter .top{display:flex;align-items:center;gap:12px;font-weight:800}
+.meter .top svg{width:52px;height:52px;flex:none}
+.meter .track{height:16px;border:var(--b);border-radius:99px;margin-top:12px;overflow:hidden;background:#fff}
+.meter .fill{height:100%;background:var(--mint);transition:width .6s,background .6s}
+.say{padding:16px;font-size:15px;color:var(--soft);min-height:118px}
+.say b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:6px}
+.stepbtns{display:flex;gap:10px;flex-wrap:wrap}
+.demo-note{font-size:13px;color:#7b7671;margin-top:4px}
+
+/* stat flip cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
+.flip{perspective:1000px;height:300px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border:var(--b);border-radius:22px;box-shadow:var(--sh);padding:24px;display:flex;flex-direction:column}
+.flip .f .n{font:900 clamp(56px,6vw,76px)/1 Archivo,system-ui,sans-serif;font-stretch:118%;letter-spacing:-.03em;margin-top:auto}
+.flip .f small{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.flip .f em{font-style:normal;font-size:13px;font-weight:600;margin-top:14px;opacity:.75}
+.flip .bk{transform:rotateY(180deg);background:#fff}
+.flip .bk p{color:var(--ink);font-size:17px;font-weight:600;line-height:1.4}
+.flip .bk small{margin-top:auto;color:#7b7671;font-size:13px}
+.hmw{margin-top:60px;padding:clamp(28px,4vw,48px);background:var(--ink);color:#fff;border-radius:24px;border:var(--b);box-shadow:8px 8px 0 var(--red)}
+.hmw .pill{color:#ff7b74}
+.hmw h3{font-size:clamp(24px,3vw,38px);line-height:1.15;max-width:28ch}
+
+/* research */
+.methods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 44px}
+.methods span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.shot{overflow:hidden;padding:0}
+.shot img{width:100%}
+.shot figcaption{padding:14px 18px;font-size:14px;color:var(--soft);border-top:var(--b)}
+figure{margin:0}
+
+/* journey */
+.jr{margin-top:44px;padding:clamp(20px,3vw,34px)}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stages button{min-height:58px;border:var(--b);border-radius:14px;background:#fff;font:800 14px Archivo,system-ui,sans-serif;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px}
+.stages button i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.stages button.on{background:var(--yel)}
+.stages button.bad i{background:var(--red)}
+.jd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
+.jd svg{width:clamp(110px,14vw,160px);height:auto}
+.jd .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jd .g div{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;background:var(--cream)}
+.jd .g b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.jd .g div:nth-child(3){background:#ffe1e4}.jd .g div:nth-child(4){background:#ddf6e6}
+.jd .g span{font-size:15px}
+
+/* persona */
+.per{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start;margin-top:44px}
+.pcard{background:var(--red);color:#fff;padding:26px;transform:rotate(-2deg)}
+.pcard .av{width:100%;aspect-ratio:1;border:var(--b);border-radius:16px;background:#fff url(images/aanya.jpg) center/cover no-repeat;margin-bottom:18px}
+.pcard h3{color:#fff;font-size:32px}
+.pcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:12px 0 0;font-size:15px}
+.pcard dt{font-weight:800}.pcard dd{margin:0}
+.emp{padding:24px}
+.etabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.etabs button{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:800 14px Archivo,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.etabs button.on{background:var(--ink);color:#fff}
+.epanel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.epanel li{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;font-weight:600;background:var(--cream);animation:pop .35s both}
+.needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.needs div{border-radius:14px;padding:14px 16px;font-size:14px;border:2px solid var(--ink)}
+.needs b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.cmp .box{padding:22px}
+.cmp .dots{display:flex;gap:6px;margin:12px 0}
+.cmp .dots i{width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);background:var(--yel)}
+.cmp p{font-size:14px;margin:0}
+.cmp .hm{background:#ffe1e4}
+
+/* promises */
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.ptabs button{border:var(--b);border-radius:18px;padding:18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.ptabs button small{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.ptabs button b{font:900 19px/1.1 Archivo,system-ui,sans-serif;font-stretch:110%}
+.ptabs button.on{transform:translateY(-6px);box-shadow:4px 10px 0 var(--ink)}
+.ptabs button:not(.on){filter:saturate(.35);opacity:.8}
+.pview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:30px;padding:clamp(22px,4vw,44px)}
+.pview .pic{background:var(--ink);border-radius:18px;border:var(--b);display:flex;justify-content:center;align-items:center;padding:24px;min-height:480px}
+.pview .pic{gap:12px;background:var(--cream)}.pview .pic .dev{height:440px}.pview .pic.trio .dev{height:300px}.pview .pic .arr{font-weight:900;font-size:22px}
+.pview .solves{display:inline-block;background:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700;margin-bottom:16px}
+.pview ul{padding-left:20px;margin:0;color:var(--soft)}.pview li{margin:6px 0}
+
+/* timeline */
+.tl{position:relative;margin-top:56px;overflow-x:auto;padding:10px 4px 24px}
+.tl .row{display:grid;grid-template-columns:repeat(8,minmax(132px,1fr));gap:0;position:relative}
+.tl .line{position:absolute;left:0;right:0;top:19px;height:3px;background:#d9cfc4}
+.tl .line i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.tl .m{position:relative;padding-right:14px}
+.tl .m .dot{width:40px;height:40px;border:var(--b);border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:16px;position:relative;transition:background .3s}
+.tl .m.on .dot{background:var(--red);color:#fff}
+.tl .m em{font-style:normal;font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.tl .m h4{font-size:17px;margin:4px 0}
+.tl .m p{font-size:14px;margin:0}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.gal .wide{grid-column:1/-1}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.sw span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+
+/* final screens */
+.final{background:var(--ink);color:#fff;border-top:var(--b);border-bottom:var(--b)}
+.final p{color:#cfc8c0}.final h2{color:#fff}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 30px;margin-top:36px;cursor:grab}
+.strip figure{flex:0 0 clamp(250px,26vw,290px);scroll-snap-align:start;background:#fff;color:var(--ink);border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--red)}
+.strip .im{height:440px;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:22px}.strip .im .dev{height:100%;box-shadow:5px 5px 0 var(--red)}
+.strip img{pointer-events:none}
+.strip figcaption{padding:14px 16px;font-size:14px;color:var(--soft)}
+.strip figcaption b{display:block;font:900 17px Archivo,system-ui,sans-serif;font-stretch:110%;color:var(--ink)}
+.ctl{display:flex;gap:10px}
+.ctl button{width:50px;height:50px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.ctl button:hover{background:var(--red)}
+
+/* faq */
+.faq{max-width:820px;margin:40px auto 0;display:grid;gap:14px}
+.faq details{background:#fff;border:var(--b);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:0 22px}
+.faq summary{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:800;font-size:18px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:18px;margin:0}
+
+/* footer */
+footer{background:var(--red);color:#fff;border-top:var(--b);padding:clamp(72px,9vw,120px) 0 40px;text-align:center}
+footer img{height:56px;width:auto;margin:0 auto 26px;filter:brightness(0) invert(1)}
+footer h2{color:#fff}
+footer p{color:#ffe3e5;margin:0 auto 30px}
+footer .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer .disc{font-size:13px;margin-top:56px;opacity:.8}
+
+.fan-break{}
+@media(max-width:1100px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fan{margin:8px auto 0}}
+@media(max-width:960px){
+ .hero .wrap,.story,.pview,.per,.reel{grid-template-columns:minmax(0,1fr)}
+ .cards,.cmp,.ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .sim{grid-template-columns:minmax(0,1fr);justify-items:center}.side{width:100%}
+ .duo,.gal,.jd .g,.needs{grid-template-columns:minmax(0,1fr)}
+ .jd{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .cards{grid-template-columns:minmax(0,1fr)}.flip{height:240px}
+ .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pview .pic{min-height:0;padding:18px}.pview .pic .dev{height:380px}.pview .pic.trio .dev{height:170px;border-radius:14px;border-width:2px}.pview .pic .arr{font-size:16px}
+ .fan{height:360px}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+
+
+<div class="site">
+ <div class="wrap">
+  <div class="bar">
+   <a class="name" href="/">Manish Chandra Joshi</a>
+   <nav aria-label="Main"><a href="/#work">Work</a><a href="/about">About</a></nav>
+   <button type="button" class="tgl" id="tgl" aria-label="Switch dark mode" aria-pressed="false"><span class="trk"></span><span class="led"></span><span class="knob"></span></button>
+  </div>
+  <a class="back" href="/#work" id="back"><span aria-hidden="true">←</span><span>Go back</span></a>
+  <div class="eyebrow">Product design • E-commerce UX case study</div>
+ </div>
+</div>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Same jumper. Same price. Way fewer goodbyes.</h1>
+   <p>Shoppers were filling their bags and walking away at checkout. I redesigned H&amp;M's mobile checkout so the price they see is the price they pay, and nobody gets surprised at 11:40 pm.</p>
+   <div class="ctas">
+    <a class="btn y" href="#play">Play the checkout →</a>
+    <a class="btn alt" href="#fix">Skip to the fix</a>
+   </div>
+   <div class="facts"><span>UX/UI Designer</span><span>6 weeks</span><span>iOS app</span><span>Figma · Photoshop</span><span>Concept project</span></div>
+  </div>
+  <div class="fan" aria-label="Three redesigned screens">
+   <div class="c c1"><img src="images/s/8.jpg" alt="Billing address with inline validation" width="640" height="1387"></div>
+   <div class="c c2"><img src="images/s/9.jpg" alt="Checkout review screen" width="640" height="1387"></div>
+   <div class="c c3"><img src="images/s/7.jpg" alt="Shopping bag with total upfront" width="640" height="1387"></div>
+  </div>
+ </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div>
+ <span>No surprise fees <i>✦</i></span><span>3 steps, not 4 <i>✦</i></span><span>Guest checkout <i>✦</i></span><span>Errors caught while typing <i>✦</i></span><span>UPI ready <i>✦</i></span><span>Logos you trust <i>✦</i></span>
+ <span>No surprise fees <i>✦</i></span><span>3 steps, not 4 <i>✦</i></span><span>Guest checkout <i>✦</i></span><span>Errors caught while typing <i>✦</i></span><span>UPI ready <i>✦</i></span><span>Logos you trust <i>✦</i></span>
+</div></div>
+
+<!-- REEL -->
+<section id="reel">
+ <div class="wrap reel">
+  <div class="rv reelvid"><div class="vframe"><video src="images/reel.mp4" poster="images/reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough video of the redesigned H&amp;M checkout"></video></div></div>
+  <div class="rv">
+   <span class="pill">The 36-second ad</span>
+   <h2>No time? Watch the ad.</h2>
+   <p>The redesign told like a product launch: shopping simplified, <b>no surprises</b> in the bag, mistakes <b>caught as you type</b>, and <b>checkout done in three steps</b>.</p>
+   <div class="reelchips"><span>Bag. Details. Pay.</span><span>Shopping. Simplified.</span><span>Fits. Spot on.</span><span>No surprises.</span><span>Caught as you type.</span><span>Three steps.</span><span>Checkout. Done.</span></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button type="button" class="btn alt" id="vbtn">❚❚ Pause</button><button type="button" class="btn y" id="sbtn">♪ Sound on</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- PLAY -->
+<section id="play">
+ <div class="wrap story">
+  <div class="rv">
+   <span class="pill">The story</span>
+   <h2>Meet Aanya. She's one tap from buying.</h2>
+   <p>Aanya is 24, lives in Dehradun and shops on her phone on breaks and late at night. It's 11:32 pm and a navy jumper has been in her bag all day.</p>
+   <p><b>Play her checkout twice.</b> First the original flow, then my redesign. Keep an eye on her mood.</p>
+   <p class="demo-note">A scripted demo built from the persona, the survey and H&amp;M's live checkout (₹1,199 item, ₹149 delivery).</p>
+  </div>
+  <div class="sim rv">
+   <div class="phone"><div class="scr" id="scr"></div></div>
+   <div class="side">
+    <div class="mode" role="tablist" aria-label="Choose flow">
+     <button type="button" id="mOld" class="on" role="tab" aria-selected="true">Original</button>
+     <button type="button" id="mNew" role="tab" aria-selected="false">Redesign</button>
+    </div>
+    <div class="box meter">
+     <div class="top"><svg id="face" viewBox="-30 -34 60 64" aria-hidden="true"></svg><div><div style="font-size:13px;text-transform:uppercase;letter-spacing:.06em">Aanya's mood</div><div id="moodTxt">Excited</div></div></div>
+     <div class="track"><div class="fill" id="fill" style="width:100%"></div></div>
+    </div>
+    <div class="box say" id="say" aria-live="polite"></div>
+    <div class="stepbtns"><button type="button" class="btn" id="next">Next step →</button><button type="button" class="btn alt" id="reset">Replay</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STATS -->
+<section style="padding-top:0">
+ <div class="wrap center rv">
+  <span class="pill">It's not just Aanya</span>
+  <h2>Flip the cards. Meet the pattern.</h2>
+  <p>Industry studies and my own survey said the same thing: people don't leave because they've changed their mind. Checkout gives them a reason to.</p>
+ </div>
+ <div class="wrap">
+  <div class="cards">
+   <button type="button" class="flip rv" aria-label="48 percent, tap to flip"><div class="in"><div class="f" style="background:var(--red);color:#fff"><small>Surprise costs</small><span class="n">48%</span><em>Tap to flip ↻</em></div><div class="bk"><p>of shoppers abandon carts because of extra costs like shipping and tax.</p><small>Industry research</small></div></div></button>
+   <button type="button" class="flip rv" aria-label="26 percent, tap to flip"><div class="in"><div class="f" style="background:var(--yel)"><small>Forced sign-up</small><span class="n">26%</span><em>Tap to flip ↻</em></div><div class="bk"><p>leave when they're forced to create an account just to pay.</p><small>Industry research</small></div></div></button>
+   <button type="button" class="flip rv" aria-label="90 percent, tap to flip"><div class="in"><div class="f" style="background:var(--pink)"><small>Transparency</small><span class="n">90%</span><em>Tap to flip ↻</em></div><div class="bk"><p>of people I surveyed want to see the full cost upfront.</p><small>Project survey</small></div></div></button>
+   <button type="button" class="flip rv" aria-label="65 percent, tap to flip"><div class="in"><div class="f" style="background:var(--mint)"><small>Trust</small><span class="n">65%</span><em>Tap to flip ↻</em></div><div class="bk"><p>look for familiar payment logos before they'll trust a site.</p><small>Project survey</small></div></div></button>
+  </div>
+  <div class="hmw rv">
+   <span class="pill">The challenge</span>
+   <h3>How might we make H&amp;M's checkout feel fast, honest and safe, so people finish what they started?</h3>
+  </div>
+ </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" style="padding-top:0">
+ <div class="wrap">
+  <div class="center rv">
+   <span class="pill">Research</span>
+   <h2>I went where the shoppers are.</h2>
+   <p>I talked to shoppers outside an H&amp;M store, ran a survey, read the reviews and put the existing checkout under a heatmap.</p>
+  </div>
+  <div class="methods rv"><span>Field interviews</span><span>Survey</span><span>Heatmap</span><span>Review analysis</span><span>Journey map</span><span>Empathy map</span><span>Comparative analysis</span><span>Benchmarking</span></div>
+  <div class="duo">
+   <figure class="box shot rv"><img src="images/field.jpg" alt="Field research with shoppers outside an H&amp;M store" loading="lazy" width="1800" height="750"><figcaption>Field interviews outside an H&amp;M store, plus survey and review notes.</figcaption></figure>
+   <figure class="box shot rv"><img src="images/heatmap.jpg" alt="Heatmap of H&amp;M's original checkout" loading="lazy" width="1800" height="776"><figcaption>Attention on the old checkout piles up on the back link, the address form and the greyed-out pay button.</figcaption></figure>
+  </div>
+
+  <div class="box jr rv" id="journey">
+   <h3>Tap through the journey</h3>
+   <p style="margin-bottom:20px">Six stages from the journey map. The red dots are where carts get dropped.</p>
+   <div class="stages" id="stages"></div>
+   <div class="jd" aria-live="polite">
+    <svg id="jface" viewBox="-30 -34 60 64" aria-hidden="true"></svg>
+    <div class="g" id="jgrid"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PERSONA -->
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="center rv"><span class="pill">Persona</span><h2>One shopper to design for.</h2><p>Every screen had to pass one test: would this have kept Aanya at 11:40 pm?</p></div>
+  <div class="per">
+   <div class="box pcard rv">
+    <div class="av" role="img" aria-label="Aanya, the persona"></div>
+    <h3>Aanya Sharma</h3>
+    <dl><dt>Age</dt><dd>24</dd><dt>Shopper</dt><dd>Lifestyle, mobile-first</dd><dt>Lives in</dt><dd>Dehradun</dd><dt>Shops</dt><dd>On breaks and late evenings</dd></dl>
+   </div>
+   <div class="box emp rv">
+    <h3>What's going on in her head</h3>
+    <p>From the empathy map. Pick one.</p>
+    <div class="etabs" id="etabs" role="tablist"></div>
+    <div class="epanel" id="epanel" aria-live="polite"></div>
+    <div class="needs">
+     <div style="background:#ffe1e4"><b>Pain points</b>Surprise charges at the last step · long, confusing flow · few trust signals · re-typing details</div>
+     <div style="background:#ddf6e6"><b>Needs</b>Price breakdown from the start · simple steps · recognisable payments · auto-filled info</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="center rv" style="margin-top:96px"><span class="pill">Benchmarking</span><h2>How the others check out.</h2><p>I compared H&amp;M with three very different checkouts, then broke six top checkouts into colour-coded blocks.</p></div>
+  <div class="cmp">
+   <div class="box hm rv"><h4>H&amp;M</h4><div class="dots"><i></i><i></i><i></i><i></i></div><p><b>Standard multi-step.</b> Bag → address → payment → review. The fee shows up at the end.</p></div>
+   <div class="box rv"><h4>Amazon</h4><div class="dots"><i></i></div><p><b>Almost one-step.</b> Saved details do the work for you.</p></div>
+   <div class="box rv"><h4>IKEA</h4><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><p><b>Complex but clear.</b> Delivery, click &amp; collect, assembly, each spelled out.</p></div>
+   <div class="box rv"><h4>Mutual funds</h4><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><p><b>KYC heavy.</b> Identity, bank linking, SIP setup. Long, but expected.</p></div>
+  </div>
+  <figure class="box shot rv" style="margin-top:24px"><img src="images/benchmark.jpg" alt="Six competitor checkouts broken into colour-coded blocks" loading="lazy" width="1600" height="1144"><figcaption>The lesson: the best checkouts show the total before payment, use payment logos people recognise and flag errors inline.</figcaption></figure>
+ </div>
+</section>
+
+<!-- FIX -->
+<section id="fix" style="padding-top:0">
+ <div class="wrap">
+  <div class="center rv"><span class="pill">The fix</span><h2>Four promises. Pick one.</h2><p>Every insight became a promise the checkout makes to Aanya, and every promise became a real change on screen.</p></div>
+  <div class="ptabs" id="ptabs" role="tablist"></div>
+  <div class="box pview rv" id="pview" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:0">
+ <div class="wrap">
+  <div class="center rv"><span class="pill">The story so far</span><h2>Six weeks. Still not tired.</h2><p>From the first interview to a clickable prototype. Scroll sideways on small screens.</p></div>
+  <div class="tl rv" id="tl">
+   <div class="line"><i id="tlfill"></i></div>
+   <div class="row">
+    <div class="m"><div class="dot">1</div><em>Week 1</em><h4>Field interviews</h4><p>Talking to shoppers outside an H&amp;M store.</p></div>
+    <div class="m"><div class="dot">2</div><em>Week 1–2</em><h4>Survey &amp; reviews</h4><p>Device, trust and “perfect checkout” questions.</p></div>
+    <div class="m"><div class="dot">3</div><em>Week 2</em><h4>Journey &amp; empathy</h4><p>Mapping where the mood drops.</p></div>
+    <div class="m"><div class="dot">4</div><em>Week 2</em><h4>Persona</h4><p>Aanya takes shape.</p></div>
+    <div class="m"><div class="dot">5</div><em>Week 3</em><h4>User flow</h4><p>Every “no” loops back to the fix.</p></div>
+    <div class="m"><div class="dot">6</div><em>Week 3–4</em><h4>Wireframes</h4><p>Low to mid fidelity.</p></div>
+    <div class="m"><div class="dot">7</div><em>Week 4</em><h4>Visual design</h4><p>Hi-fi screens and the design system.</p></div>
+    <div class="m"><div class="dot">8</div><em>Week 5–6</em><h4>Prototype</h4><p>Interactive Figma flow with micro-interactions.</p></div>
+   </div>
+  </div>
+  <div class="gal">
+   <figure class="box shot wide rv"><img src="images/userflow.jpg" alt="Checkout user flow" loading="lazy" width="2000" height="585"><figcaption>The user flow. Every wrong detail loops straight back to the field that needs fixing.</figcaption></figure>
+   <figure class="box shot rv"><img src="images/lofi.jpg" alt="Low-fidelity wireframes" loading="lazy" width="1800" height="1126"><figcaption>Low-fi: get the structure right first.</figcaption></figure>
+   <figure class="box shot rv"><img src="images/proto.jpg" alt="Figma prototype wiring" loading="lazy" width="1800" height="1189"><figcaption>Prototype wired from splash to checkout.</figcaption></figure>
+   <figure class="box shot rv"><img src="images/visual.jpg" alt="Typography and colours" loading="lazy" width="1400" height="1202"><figcaption>Slussen Mono, 12–36 pt, in H&amp;M's palette.<span class="sw"><span><i style="background:#D5010F"></i>#D5010F</span><span><i style="background:#fff"></i>#FFFFFF</span><span><i style="background:#101010"></i>#101010</span></span></figcaption></figure>
+   <figure class="box shot rv"><img src="images/components.jpg" alt="Components and variants" loading="lazy" width="1800" height="1244"><figcaption>Components and variants keep every screen consistent.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+ <div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+   <div><span class="pill" style="color:#ff7b74">Inside the app</span><h2>Launch to “order placed”.</h2><p style="margin:0">Drag, swipe or use the arrows.</p></div>
+   <div class="ctl"><button type="button" id="prev" aria-label="Previous screen">←</button><button type="button" id="nxt" aria-label="Next screen">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Final screens"></div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+ <div class="wrap">
+  <div class="center rv"><span class="pill">FAQ</span><h2>Questions recruiters ask.</h2></div>
+  <div class="faq">
+   <details class="rv"><summary>Is this an official H&amp;M project?</summary><p>No. It's a self-initiated concept, built on my own field research and survey. It isn't affiliated with or endorsed by H&amp;M.</p></details>
+   <details class="rv"><summary>Did you remove the delivery fee?</summary><p>No, and that's the point. The fee is still ₹149. The redesign shows it in the bag, next to the free-shipping threshold, so it's a decision instead of a surprise.</p></details>
+   <details class="rv"><summary>How would you know it worked?</summary><p>I'd A/B test it against the current flow and track cart abandonment rate, checkout conversion and post-purchase satisfaction. Before that, moderated usability tests on the prototype to measure time to complete, errors and trust at the payment step.</p></details>
+   <details class="rv"><summary>What would you design next?</summary><p>The later gaps in the journey map: proactive delivery updates, live chat support, and loyalty points for reviews and referrals.</p></details>
+   <details class="rv"><summary>Biggest lesson?</summary><p>Abandonment is rarely about price. It's about broken expectations. Most of this redesign is about showing information earlier, not adding features.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer id="contact">
+ <div class="wrap">
+  <img src="images/hm-logo.png" alt="H&amp;M" width="600" height="396">
+  <h2>Thanks for checking out.</h2>
+  <p>I'm open to new opportunities and collaborations. Let's make something great together.</p>
+  <div class="btns">
+   <a class="btn y" href="https://www.linkedin.com/in/joshimanishdesign/">Connect on LinkedIn →</a>
+   <a class="btn alt" href="mailto:joshi.manishchandra@gmail.com">joshi.manishchandra@gmail.com</a>
+  </div>
+  <p class="disc">Personal concept project. Not affiliated with or endorsed by H&amp;M. The H&amp;M name and logo belong to H&amp;M Hennes &amp; Mauritz AB.</p>
+ </div>
+</footer>
+
+<script>
+{
+ const $=s=>document.querySelector(s);
+
+
+ // theme toggle (remembered per visitor)
+ const root=document.documentElement,tg=$('#tgl');
+ const setT=d=>{d?root.setAttribute('data-theme','dark'):root.removeAttribute('data-theme');tg.setAttribute('aria-pressed',d);tg.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+ try{setT(localStorage.getItem('mcj-theme')==='dark')}catch(e){}
+ tg.addEventListener('click',()=>{const d=!root.hasAttribute('data-theme');setT(d);try{localStorage.setItem('mcj-theme',d?'dark':'light')}catch(e){}});
+ // go back: go directly to home work section
+ $('#back').addEventListener('click', e => {
+   e.preventDefault();
+   if (window.parent && window.parent !== window) {
+     window.parent.postMessage({ type: 'GO_BACK' }, '*');
+   } else {
+     window.location.href = '/#work';
+   }
+ });
+ document.querySelectorAll('.site .name, .site nav a').forEach(a => {
+   a.addEventListener('click', e => {
+     if (window.parent && window.parent !== window) {
+       e.preventDefault();
+       const href = a.getAttribute('href');
+       window.parent.postMessage({ type: 'NAVIGATE', href: href }, '*');
+     }
+   });
+ });
+
+ // scroll tab + reveal
+ const onS=()=>{
+  const tl=$('#tl'),r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/(r.height+innerHeight*.3)));
+  $('#tlfill').style.width=p*100+'%';tl.querySelectorAll('.m').forEach((m,i,a)=>m.classList.toggle('on',p>=(i+.5)/a.length))};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+ // mascot face: a little shopping bag whose mouth follows the mood (0..100)
+ const face=(svg,m)=>{const c=m>70?'#86E3A8':m>40?'#FFC83D':'#FF9EB1';
+  const mouth=m>70?'M-9 9 Q0 17 9 9':m>40?'M-8 12 L8 12':'M-9 15 Q0 7 9 15';
+  const brow=m>40?'':'<path d="M-15 -6 L-7 -3 M15 -6 L7 -3" stroke="#0d0d0d" stroke-width="2.5" stroke-linecap="round"/>';
+  svg.innerHTML=`<path d="M-9 -18 Q-9 -30 0 -30 Q9 -30 9 -18" fill="none" stroke="#0d0d0d" stroke-width="3"/>
+  <rect x="-24" y="-20" width="48" height="46" rx="8" fill="${c}" stroke="#0d0d0d" stroke-width="3"/>${brow}
+  <circle cx="-9" cy="1" r="3.6" fill="#0d0d0d"/><circle cx="9" cy="1" r="3.6" fill="#0d0d0d"/>
+  <path d="${mouth}" fill="none" stroke="#0d0d0d" stroke-width="3" stroke-linecap="round"/>`};
+
+ // checkout simulator
+ const head=`<div class="bar"><span>11:3x</span><span>●●● ▮</span></div><div class="promo">FLAT 20% OFF FOR MEMBERS | AUTOMATICALLY APPLIED ON CHECKOUT</div>`;
+ const item=`<div class="item"><i></i><div><b>Jumper, navy</b><br>Size M · Qty 1</div></div>`;
+ const flows={
+  old:[
+   {t:'11:32',m:100,mood:'Excited',scr:`<h5>BAG</h5>${item}<div class="ln"><span>Order value</span><span>₹1,199.00</span></div><div class="ln t"><span>Total</span><span>₹1,199.00</span></div><div class="cta">CHECKOUT</div>`,say:['11:32 pm','Her bag says ₹1,199. That\'s the number in her head. No sign of delivery costs yet.']},
+   {t:'11:34',m:78,mood:'Annoyed',scr:`<h5>SIGN IN</h5><div class="fld">Email</div><div class="fld">Password</div><div class="note">You need an account to continue.</div><div class="cta">SIGN IN</div>`,say:['11:34 pm','A sign-in wall. 26% of shoppers leave right here. Aanya sighs and digs out her password.']},
+   {t:'11:37',m:52,mood:'Frustrated',scr:`<h5>BILLING</h5><div class="fld">Rajpur Road 137</div><div class="fld">Flat / house</div><div class="fld r">Dehradn <span>!</span></div><div class="note" style="color:#D5010F">Errors found. Please check the form and submit again.</div><div class="cta">SAVE</div>`,say:['11:37 pm','She hits Save, the page reloads, and only then does it tell her the town has a typo.']},
+   {t:'11:40',m:12,mood:'Gone',scr:`<h5>CHECKOUT</h5>${item}<div class="ln"><span>Order value</span><span>₹1,199.00</span></div><div class="ln new"><span>Delivery fee</span><span>+ ₹149.00</span></div><div class="ln t"><span>Total</span><span>₹1,348.00</span></div><div class="cta off">COMPLETE PURCHASE</div>`,say:['11:40 pm','+₹149 out of nowhere. “I didn\'t expect these extra charges. I\'ll check out later.” She never does.']},
+   {t:'',m:12,mood:'Gone',end:true,scr:`<div class="end"><svg viewBox="-30 -34 60 64" width="90" id="endface"></svg><b>Cart abandoned</b><p style="font-size:13px">₹1,348 left behind.<br>Now try the redesign.</p></div>`,say:['Result','Same jumper, same price, lost sale. Switch to <b>Redesign</b> and play it again.']}
+  ],
+  new:[
+   {t:'11:32',m:100,mood:'Excited',scr:`<h5>BAG</h5><div class="note" style="color:#0d0d0d;font-weight:700">FREE SHIPPING ABOVE ₹1,999</div>${item}<div class="ln"><span>Order value</span><span>₹1,199.00</span></div><div class="ln"><span>Delivery</span><span>₹149.00</span></div><div class="ln t"><span>Total</span><span>₹1,348.00</span></div><div class="cta">CONTINUE TO CHECKOUT</div>`,say:['11:32 pm','The bag shows the full ₹1,348 straight away, with the free-shipping rule. It\'s her decision now, not a surprise.']},
+   {t:'11:34',m:100,mood:'Happy',scr:`<h5>DETAILS</h5><div class="cta" style="margin:0 0 10px">CONTINUE AS GUEST</div><div class="note" style="text-align:center">or sign in to autofill</div><div class="fld g">Rajpur Road 137 <span class="ok">✓</span></div><div class="fld r">Dehradn <span>!</span></div><div class="note" style="color:#D5010F">Check the town name</div>`,say:['11:34 pm','Guest checkout, no wall. The typo gets flagged while she types, so she fixes it in two seconds.']},
+   {t:'11:35',m:100,mood:'Confident',scr:`<h5>REVIEW &amp; PAY</h5>${item}<div class="fld">Shipping · Rajpur Rd, Dehradun <u>Edit</u></div><div class="fld">Payment · UPI <u>Edit</u></div><div class="logos"><span>VISA</span><span>MC</span><span>RuPay</span><span>UPI</span></div><div class="ln t"><span>Total</span><span>₹1,348.00</span></div><div class="cta">PAY ₹1,348</div>`,say:['11:35 pm','Everything on one screen, each part editable. Logos she knows, UPI ready. Same total she saw in the bag.']},
+   {t:'',m:100,mood:'Delighted',end:true,scr:`<div class="end"><svg viewBox="-30 -34 60 64" width="90" id="endface"></svg><b>Order placed!</b><p style="font-size:13px">Same ₹1,348.<br>Zero surprises. 3 steps.</p></div>`,say:['Result','Same jumper, same price, finished in three steps. <b>The price she saw was the price she paid.</b>']}
+  ]};
+ let mode='old',st=0;
+ const scr=$('#scr'),say=$('#say'),fill=$('#fill'),fc=$('#face'),mt=$('#moodTxt'),nx=$('#next');
+ const render=()=>{const s=flows[mode][st];
+  scr.innerHTML=(s.end?'':head.replace('11:3x',s.t||''))+s.scr;
+  const ef=scr.querySelector('#endface');if(ef)face(ef,s.m);
+  say.innerHTML=`<b>${s.say[0]}</b>${s.say[1]}`;
+  fill.style.width=s.m+'%';fill.style.background=s.m>70?'#86E3A8':s.m>40?'#FFC83D':'#FF6B7A';
+  face(fc,s.m);mt.textContent=s.mood;
+  nx.textContent=s.end?(mode==='old'?'Try the redesign →':'Play original again'):'Next step →'};
+ const setMode=m=>{mode=m;st=0;$('#mOld').classList.toggle('on',m==='old');$('#mNew').classList.toggle('on',m==='new');$('#mOld').setAttribute('aria-selected',m==='old');$('#mNew').setAttribute('aria-selected',m==='new');render()};
+ nx.addEventListener('click',()=>{const f=flows[mode];if(f[st].end){setMode(mode==='old'?'new':'old');return}st++;render()});
+ $('#reset').addEventListener('click',()=>{st=0;render()});
+ $('#mOld').addEventListener('click',()=>setMode('old'));$('#mNew').addEventListener('click',()=>setMode('new'));
+ render();
+
+ // flip cards
+ document.querySelectorAll('.flip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+
+ // journey
+ const J=[['Awareness',90,'Social ads, email, banners','Excited by visuals and deals','Too many offers, unclear sale info','Simpler messaging, clear CTAs'],
+  ['Consideration',75,'Product pages, size guides, reviews','Interested, still evaluating','Thin details, confusing size guide','Visual size charts, real-customer photos'],
+  ['Purchase',35,'Cart, checkout, payment gateway','Frustrated when it drags on','Too many steps, unclear total, no guest checkout','3-step flow, guest checkout, progress bar'],
+  ['Payment',55,'Order summary, email confirmation','Relieved if confirmation is instant','Slow confirmation, vague success message','Real-time confirmation, delivery estimate'],
+  ['Retention',25,'Order tracking, customer support','Frustrated by delayed updates','Slow tracking, delayed support','Live chat, proactive shipping updates'],
+  ['Advocacy',80,'Social media, reviews','Pleased if quality delivers','No reward for reviews or referrals','Loyalty points, referral rewards']];
+ const sg=$('#stages'),jg=$('#jgrid'),jf=$('#jface');
+ sg.innerHTML=J.map((j,i)=>`<button type="button" class="${j[1]<50?'bad':''}" data-i="${i}"><i></i>${j[0]}</button>`).join('');
+ const showJ=i=>{const j=J[i];sg.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));face(jf,j[1]);
+  jg.innerHTML=[['Touchpoints',j[2]],['She feels',j[3]],['Pain point',j[4]],['Opportunity',j[5]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')};
+ sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.i)});showJ(2);
+
+ // empathy tabs
+ const E={Says:['“The checkout process is confusing.”','“I didn\'t expect these extra charges.”','“I\'ll check out later.”'],
+  Thinks:['Why is the total higher than expected?','Is my payment information safe here?','This is taking too long.'],
+  Feels:['Frustrated by delays and complexity','Anxious about payment security','Unsure about hidden costs','Rushed and impatient'],
+  Does:['Abandons the cart','Revisits the product later','Searches other websites','Delays the final decision']};
+ const et=$('#etabs'),ep=$('#epanel');
+ et.innerHTML=Object.keys(E).map(k=>`<button type="button" role="tab" data-k="${k}">${k}</button>`).join('');
+ const showE=k=>{et.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});ep.innerHTML='<ul>'+E[k].map((x,i)=>`<li style="animation-delay:${i*70}ms">${x}</li>`).join('')+'</ul>'};
+ et.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showE(b.dataset.k)});showE('Says');
+
+ // promises
+ const P=[['var(--red)','#fff','Promise 1','No surprises',['s/7'],'Surprise delivery fee · 48% leave over extra costs','The bag shows the real total before checkout even starts.',['“Free shipping above ₹1,999” at the top of the bag','Member discount banner on every screen','Order value and total right above Continue']],
+  ['var(--yel)','#0d0d0d','Promise 2','Fewer steps',['s/7','s/8','s/9'],'Long, confusing four-step flow','Bag → details → review. The review screen holds the item, shipping, billing and payment, each with its own Edit.',['Guest checkout, no forced sign-up','Saved details autofill for members']],
+  ['var(--pink)','#0d0d0d','Promise 3','Catch it early',['s/8'],'Errors only after submitting and reloading','Each field checks itself as you type. A green tick means it\'s fine, a red marker shows what to fix.',['You can\'t move on with an address that won\'t deliver','No reloads just to find an error']],
+  ['var(--mint)','#0d0d0d','Promise 4','Trust at pay time',['s/9'],'Payment anxiety · 65% look for familiar logos','Visa, Mastercard, RuPay and UPI sit beside the final button, and UPI is ready to go.',['Security and support links next to the last action']]];
+ const pt=$('#ptabs'),pv=$('#pview');
+ pt.innerHTML=P.map((p,i)=>`<button type="button" role="tab" data-i="${i}" style="background:${p[0]};color:${p[1]}"><small>${p[2]}</small><b>${p[3]}</b></button>`).join('');
+ const showP=i=>{const p=P[i];pt.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  pv.innerHTML=`<div><span class="tag" style="background:${p[0]};color:${p[1]}">${p[2]}</span><h3 style="font-size:clamp(28px,3.4vw,44px);margin-bottom:16px">${p[3]}</h3><div class="solves">Fixes: ${p[5]}</div><p>${p[6]}</p><ul>${p[7].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pic${p[4].length>1?' trio':''}">${p[4].map((f,k)=>(k?'<span class="arr">→</span>':'')+`<div class="dev" style="animation:pop .45s ${k*90}ms both"><img src="images/${f}.jpg" alt="${p[3]} screen ${k+1}"></div>`).join('')}</div>`};
+ pt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.dataset.i)});showP(0);
+
+ // final strip
+ const F=[['1','Splash','A branded launch before the shopping starts.'],['2','Home','Black Friday campaign, with the member offer pinned on top.'],['3','Category','Women’s sweaters & cardigans, with sort and filter.'],['4','Product','Big imagery, and the colour is clear at a glance.'],['5','Add to bag','A sheet confirms price, colour and size.'],['6','Fit & reviews','True-to-size and length sliders, 4.6 rating.'],['7','Shopping bag','Free-shipping rule, discount and total, before checkout.'],['8','Billing','Inline validation: a tick when it’s right, a flag when it’s not.'],['9','Checkout','Item, shipping, billing and payment on one screen.']];
+ const strip=$('#strip');
+ strip.innerHTML=F.map((f,i)=>`<figure><div class="im"><div class="dev"><img src="images/s/${f[0]}.jpg" alt="${f[1]} screen" loading="lazy"></div></div><figcaption><b>${i+1}. ${f[1]}</b>${f[2]}</figcaption></figure>`).join('');
+ const step=d=>{const f=strip.querySelector('figure');strip.scrollBy({left:d*(f.offsetWidth+22),behavior:'smooth'})};
+ $('#prev').addEventListener('click',()=>step(-1));$('#nxt').addEventListener('click',()=>step(1));
+ strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+ let dn=false,sx=0,sl=0;
+ strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=strip.scrollLeft;strip.style.scrollSnapType='none'});
+ addEventListener('pointermove',e=>{if(dn)strip.scrollLeft=sl-(e.clientX-sx)});
+ addEventListener('pointerup',()=>{if(dn){dn=false;strip.style.scrollSnapType=''}});
+ // reel play/pause
+ const vid=document.querySelector('#reel video'),vb=$('#vbtn');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.pause();vid.removeAttribute('autoplay')}
+ const vsync=()=>{vb.textContent=vid.paused?'▶ Play reel':'❚❚ Pause'};
+ vb.addEventListener('click',()=>{vid.paused?vid.play().catch(()=>{}):vid.pause()});
+ vid.addEventListener('play',vsync);vid.addEventListener('pause',vsync);vsync();
+ const sb=$('#sbtn');sb.addEventListener('click',()=>{vid.muted=!vid.muted;if(!vid.muted){vid.currentTime=0;vid.play().catch(()=>{})}sb.textContent=vid.muted?'♪ Sound on':'♪ Sound off'});
+}
+</script>
+</body>
+</html>

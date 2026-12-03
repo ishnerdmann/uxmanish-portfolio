@@ -1,0 +1,44 @@
+MINDscape / BRAND IDENTITY PROCESS MOTION GUIDE
+Purpose: Build a motion-design process film from the supplied actual project images.
+The supplied reference images are source material. Do not recreate a different brand or replace the mascot.
+Use these as layers in a single 16:9 composition.
+
+SUGGESTED TIMING (30–36 seconds, one continuous film)
+00:00–00:03  Start on deep blue / project header. Slow dolly-in toward the brand title.
+00:03–00:06  Move from final logo into mascot sketch process. Slight lateral camera move; reveal the original sketches.
+00:06–00:10  Hold on the sketch image, then crossfade to mascot iterations / process photos. Use a tight crop and ease out.
+00:10–00:13  Reveal logotype. Use wordmark anchor overlay; gently scale from 92% to 100%, keep visual center fixed.
+00:13–00:16  Clear-space page. Fade construction lines in after the wordmark settles. No extra labels beyond source content.
+00:16–00:20  Landscape lockup. Pan from mascot to wordmark, then reveal alignment overlay with a soft opacity fade.
+00:20–00:23  Portrait lockup. Dolly back slightly to show full mark and its clear space.
+00:23–00:26  App icon mockup. Slow close-up, anchor on the mascot icon center.
+00:26–00:30  Return to blue brand world and show the mascot/identity composition.
+00:30–00:34  End on thank-you frame or project thumbnail. Hold, then fade to black.
+
+CAMERA / ANCHOR RULES
+- Use one consistent 1920x1080 composition and a virtual camera group.
+- Define the focal point in comp coordinates for each move; animate camera scale and translation together.
+- For scale s, keep the target point (tx, ty) fixed on screen by adjusting camera translation to preserve the same screen-space location.
+- Use transform-origin at the intended focal point for local SVG zooms; do not scale around the arbitrary center of the whole page.
+- Keep overlay SVGs transparent and on independent layers. Animate overlay opacity from 0 to 1; do not bake grid lines into source images.
+- Prefer 6–10 frame ease-in/ease-out handles at 30fps; keep motion slow and confident.
+- Avoid parallax unless layers have real depth information. No random float, no elastic bounce, no zoom jitter, no fake 3D.
+- Check that important logo/mascot edges are not cropped and source typography remains readable.
+- Use cross-dissolves or matched focal-point transitions, not template wipes.
+
+ASSET MAPPING
+frame_01: Logotype
+frame_02: Logotype clear space
+frame_03: App icon mockup
+frame_04: Landscape lockup
+frame_05: Landscape clear space
+frame_06: Portrait lockup
+frame_07: Portrait clear space
+frame_08: Sketches / ideation
+frame_09: Mascot process
+frame_10: Project header
+frame_11: Thank-you page
+frame_12: Behance thumbnail
+
+DELIVERY
+Create an editable scene and a working preview. Export MP4 only if the environment actually supports video rendering. Do not claim an MP4 was rendered if only a browser preview exists.

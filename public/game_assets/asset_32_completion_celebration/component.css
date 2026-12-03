@@ -1,0 +1,2 @@
+/* Reusable animation snippet */
+@keyframes confetti-fall{0%{transform:translateY(-12px) rotate(0);opacity:1}100%{transform:translateY(90px) rotate(220deg);opacity:0}}.confetti{position:absolute;width:7px;height:12px;border-radius:2px;animation:confetti-fall 900ms ease-out forwards;pointer-events:none}

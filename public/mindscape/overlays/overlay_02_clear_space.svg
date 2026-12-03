@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>overlay_02_clear_space.svg</title><desc>Transparent motion alignment overlay. Animate opacity and scale independently.</desc>
+<g fill="none" stroke="#5C89B8" stroke-width="2" opacity=".95">
+<rect x="330" y="350" width="1260" height="380"/>
+<rect x="400" y="410" width="1120" height="260" stroke-dasharray="8 8"/>
+<rect x="330" y="350" width="70" height="60" fill="#8FB2D4" stroke="none" opacity=".65"/>
+<rect x="1520" y="350" width="70" height="60" fill="#8FB2D4" stroke="none" opacity=".65"/>
+<rect x="330" y="670" width="70" height="60" fill="#8FB2D4" stroke="none" opacity=".65"/>
+<rect x="1520" y="670" width="70" height="60" fill="#8FB2D4" stroke="none" opacity=".65"/>
+</g></svg>
